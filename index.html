@@ -19,7 +19,7 @@
 
 <style>
 :root{
-  --creme:#F6EEDC; --creme2:#FBF6EA; --amarelo:#F2B416; --verm:#E5482A; --preto:#151515; --cinza:#5D574C;
+  --creme:#F7F4EF; --creme2:#FCFAF7; --amarelo:#C99FA5; --verm:#A84B2A; --preto:#2B1F1A; --cinza:#5D574C;
   --f-nome:'Big Shoulders Display','Big Shoulders',Impact,'Arial Narrow',sans-serif;
   --f-tit:'Fraunces',Georgia,serif;
   --f-mao:'Caveat','Segoe Print','Comic Sans MS',cursive;
@@ -52,21 +52,21 @@ body.travado{overflow:hidden}
 /* ---------- botões ---------- */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:.5em;font-weight:800;font-size:13px;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;padding:14px 22px;border-radius:999px;border:2px solid var(--preto);cursor:pointer;line-height:1.2;background:transparent;color:var(--preto);transition:transform .15s,box-shadow .15s}
 .btn:hover{transform:translate(-2px,-2px);box-shadow:3px 3px 0 var(--preto)}
-.btn-amarelo{background:var(--amarelo)}
+.btn-amarelo{background:var(--verm);color:var(--creme2)}
 .btn-preto{background:var(--preto);color:var(--creme2)}
 .btn-preto:hover{box-shadow:3px 3px 0 var(--verm)}
 .btn-p{padding:10px 18px}
 .botoes{display:flex;flex-wrap:wrap;gap:12px}
 
 /* ---------- lacunas listradas (o que ainda falta colocar) ---------- */
-.lacuna{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;padding:18px;min-height:120px;color:var(--cinza);font-size:13px;font-weight:500;line-height:1.4;border:2px dashed rgba(21,21,21,.35);background:repeating-linear-gradient(-45deg,rgba(21,21,21,.07) 0 10px,transparent 10px 20px),var(--creme2)}
+.lacuna{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;padding:18px;min-height:120px;color:var(--cinza);font-size:13px;font-weight:500;line-height:1.4;border:2px dashed rgba(43,31,26,.35);background:repeating-linear-gradient(-45deg,rgba(43,31,26,.07) 0 10px,transparent 10px 20px),var(--creme2)}
 .lacuna svg{width:30px;height:30px;opacity:.75;flex:none}
 .lacuna span{max-width:32ch}
 .lacuna code{font-family:inherit;font-weight:700;color:var(--preto);word-break:break-all}
-.escura .lacuna{color:var(--creme2);border-color:rgba(251,246,234,.55);background:repeating-linear-gradient(-45deg,rgba(251,246,234,.13) 0 10px,transparent 10px 20px)}
+.escura .lacuna{color:var(--creme2);border-color:rgba(252,250,247,.55);background:repeating-linear-gradient(-45deg,rgba(252,250,247,.13) 0 10px,transparent 10px 20px)}
 .escura .lacuna code{color:#fff}
-.chip-lacuna{display:inline-block;font-size:12px;font-weight:600;color:var(--cinza);padding:1px 8px;border:1px dashed rgba(21,21,21,.45);border-radius:4px;background:repeating-linear-gradient(-45deg,rgba(21,21,21,.07) 0 6px,transparent 6px 12px);text-transform:none;letter-spacing:0;font-family:var(--f-txt)}
-.escura .chip-lacuna{color:var(--creme2);border-color:rgba(251,246,234,.6);background:repeating-linear-gradient(-45deg,rgba(251,246,234,.15) 0 6px,transparent 6px 12px)}
+.chip-lacuna{display:inline-block;font-size:12px;font-weight:600;color:var(--cinza);padding:1px 8px;border:1px dashed rgba(43,31,26,.45);border-radius:4px;background:repeating-linear-gradient(-45deg,rgba(43,31,26,.07) 0 6px,transparent 6px 12px);text-transform:none;letter-spacing:0;font-family:var(--f-txt)}
+.escura .chip-lacuna{color:var(--creme2);border-color:rgba(252,250,247,.6);background:repeating-linear-gradient(-45deg,rgba(252,250,247,.15) 0 6px,transparent 6px 12px)}
 
 /* ---------- menu ---------- */
 .topo{position:sticky;top:0;z-index:50;background:var(--creme);border-bottom:2px solid var(--preto)}
@@ -105,7 +105,7 @@ body.travado{overflow:hidden}
 .moldura-foto{position:relative;z-index:1;aspect-ratio:4/5;border:3px solid var(--preto);background:var(--creme2);overflow:hidden;border-radius:4px;transform:rotate(2deg)}
 .moldura-foto img{width:100%;height:100%;object-fit:cover}
 .moldura-foto .lacuna{height:100%;border:0}
-.olho{position:absolute;z-index:2;width:clamp(84px,10vw,120px);top:-6px;right:0;transform:rotate(10deg)}
+.olho{position:absolute;z-index:2;width:clamp(58px,7vw,80px);top:10px;right:1%;transform:rotate(12deg)}
 .risco{position:absolute;z-index:2;width:46%;bottom:2%;right:-2%}
 
 /* ---------- sobre ---------- */
@@ -127,14 +127,14 @@ body.travado{overflow:hidden}
 
 .faixa-preta{background:var(--preto);color:var(--creme2);padding:clamp(52px,6vw,76px) 0}
 .faixa-preta h3{font-family:var(--f-tit);font-weight:700;font-size:clamp(26px,3vw,36px);line-height:1.15;margin-bottom:30px}
-.difs{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid rgba(251,246,234,.25)}
-.dif{padding:28px 28px 28px 0;border-right:1px solid rgba(251,246,234,.25)}
+.difs{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid rgba(252,250,247,.25)}
+.dif{padding:28px 28px 28px 0;border-right:1px solid rgba(252,250,247,.25)}
 .dif+.dif{padding-left:28px}
 .dif:last-child{border-right:0}
 .dif svg{width:36px;height:36px;color:var(--amarelo);margin-bottom:14px}
 .dif h4{font-family:var(--f-tit);font-size:21px;font-weight:600;margin-bottom:8px;line-height:1.2}
-.dif p{font-size:15px;color:rgba(251,246,234,.82)}
-.numeros{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:16px;border-top:1px solid rgba(251,246,234,.25);padding-top:28px}
+.dif p{font-size:15px;color:rgba(252,250,247,.82)}
+.numeros{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:16px;border-top:1px solid rgba(252,250,247,.25);padding-top:28px}
 .numeros strong{font-family:var(--f-nome);font-weight:900;font-size:clamp(40px,5vw,60px);color:var(--amarelo);line-height:1;display:block}
 .numeros span{display:block;font-size:13px;text-transform:uppercase;letter-spacing:.08em;font-weight:700;margin-top:6px}
 
@@ -154,7 +154,7 @@ body.travado{overflow:hidden}
 .vcard.amarelo .vbox{border-color:var(--amarelo)}
 .vbox video{width:100%;height:100%;object-fit:cover;background:#000}
 .vbox .lacuna{position:absolute;inset:0;border:0;min-height:0;padding:12px}
-.play-ico{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:54px;height:54px;border-radius:50%;background:rgba(251,246,234,.92);color:var(--preto);display:grid;place-items:center;pointer-events:none;transition:opacity .2s}
+.play-ico{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:54px;height:54px;border-radius:50%;background:rgba(252,250,247,.92);color:var(--preto);display:grid;place-items:center;pointer-events:none;transition:opacity .2s}
 .play-ico svg{width:20px;height:20px;margin-left:3px}
 .vcard.tocando .play-ico{opacity:0}
 .selo-res{position:absolute;top:10px;left:10px;z-index:2;background:var(--amarelo);color:var(--preto);font-weight:800;font-size:12px;letter-spacing:.06em;text-transform:uppercase;padding:6px 10px;border-radius:999px;border:2px solid var(--preto);line-height:1.2}
@@ -171,6 +171,20 @@ body.travado{overflow:hidden}
 .dvideos{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:clamp(14px,2vw,24px);align-items:end}
 
 /* ---------- nichos ---------- */
+/* destaques em faixa chocolate */
+.destaques{background:var(--preto);color:var(--creme2);border-top:2px solid var(--preto)}
+.destaques .kicker{color:var(--amarelo);display:inline-flex;align-items:center;gap:8px}
+.destaques .kicker::before{content:"";width:9px;height:9px;border-radius:50%;background:#E0533A;box-shadow:0 0 0 4px rgba(224,83,58,.25);animation:pisca 1.6s ease-in-out infinite}
+@keyframes pisca{50%{opacity:.35}}
+.destaques .titulo{color:var(--creme2)}
+.destaques .texto{color:rgba(252,250,247,.78);margin-top:14px}
+.destaques .vt{color:var(--creme2)}
+.destaques .vt b{color:var(--amarelo)}
+.destaques .vmeta{color:rgba(252,250,247,.6)}
+.destaques .vcard.preto .vbox{border-color:var(--creme2)}
+.destaques .btn-amarelo{border-color:var(--creme2)}
+.destaques .btn-amarelo:hover{box-shadow:3px 3px 0 var(--amarelo)}
+.destaques .chip-lacuna{color:var(--creme2)}
 .nichos{padding:clamp(64px,7vw,104px) 0;background:var(--creme2);border-top:2px solid var(--preto)}
 .nichos .titulo{margin-bottom:28px}
 .abas{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:20px}
@@ -204,7 +218,7 @@ body.travado{overflow:hidden}
 
 /* ---------- contato ---------- */
 .contato{border-top:2px solid var(--preto)}
-.faixa-amarela{background:var(--amarelo);padding:clamp(64px,7vw,104px) 0;overflow:hidden}
+.faixa-amarela{background:#E9DFD5;padding:clamp(64px,7vw,104px) 0;overflow:hidden}
 .contato-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,5vw,72px);align-items:center}
 .chamado{font-size:32px;display:inline-block;transform:rotate(-2deg);margin-bottom:6px}
 .contato .titulo{margin-bottom:16px}
@@ -234,7 +248,7 @@ body.travado{overflow:hidden}
 .rodape{background:var(--preto);color:var(--creme2);padding:36px 0 100px}
 .rodape .wrap{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
 .rod-nome{font-family:var(--f-nome);font-weight:900;font-size:30px;text-transform:uppercase;line-height:1}
-.rodape p{font-size:13px;letter-spacing:.06em;color:rgba(251,246,234,.85)}
+.rodape p{font-size:13px;letter-spacing:.06em;color:rgba(252,250,247,.85)}
 
 /* ---------- botão fixo de WhatsApp ---------- */
 .wa-fixo{position:fixed;right:18px;bottom:18px;z-index:60;width:52px;height:52px;border-radius:50%;background:#25D366;display:grid;place-items:center;border:2px solid var(--preto);box-shadow:3px 3px 0 var(--preto)}
@@ -250,7 +264,7 @@ body.travado{overflow:hidden}
 .voltar-inicio:hover{color:var(--amarelo)}
 
 /* ---------- player grande ---------- */
-.player{position:fixed;inset:0;z-index:100;background:rgba(21,21,21,.9);display:flex;align-items:center;justify-content:center;padding:20px}
+.player{position:fixed;inset:0;z-index:100;background:rgba(43,31,26,.9);display:flex;align-items:center;justify-content:center;padding:20px}
 .player video{height:min(88vh,calc(92vw * 16 / 9));width:auto;max-width:92vw;aspect-ratio:9/16;background:#000;border-radius:10px;border:4px solid var(--amarelo)}
 .fechar{position:absolute;top:16px;right:16px;width:48px;height:48px;border-radius:50%;border:2px solid var(--creme2);background:var(--preto);color:var(--creme2);font-size:28px;line-height:1;cursor:pointer}
 
@@ -260,7 +274,7 @@ body.travado{overflow:hidden}
   .menu-btn span{width:18px;height:2px;background:var(--preto)}
   .menu{position:absolute;top:100%;left:0;right:0;background:var(--creme);border-bottom:2px solid var(--preto);flex-direction:column;align-items:stretch;gap:0;padding:6px var(--pad) 18px;display:none}
   .menu.aberto{display:flex}
-  .menu a:not(.btn){padding:12px 0;font-size:13px;border-bottom:1px solid rgba(21,21,21,.12)}
+  .menu a:not(.btn){padding:12px 0;font-size:13px;border-bottom:1px solid rgba(43,31,26,.12)}
   .menu .btn{margin-top:14px}
 }
 @media (max-width:980px){ .ngrid{grid-template-columns:repeat(3,1fr)} }
@@ -270,7 +284,7 @@ body.travado{overflow:hidden}
   .selo-brilho{right:0}
   .sobre-foto{justify-self:center}
   .difs{grid-template-columns:1fr}
-  .dif,.dif+.dif{padding:22px 0;border-right:0;border-bottom:1px solid rgba(251,246,234,.25)}
+  .dif,.dif+.dif{padding:22px 0;border-right:0;border-bottom:1px solid rgba(252,250,247,.25)}
   .dif:last-child{border-bottom:0}
   .elogios{grid-template-columns:1fr}
   .elogio,.elogio+.elogio{padding:24px 0;border-right:0;border-bottom:1px solid rgba(255,255,255,.45)}
@@ -321,9 +335,9 @@ body.travado{overflow:hidden}
     <a href="#capa" class="marca-nome"><span id="menuNome"></span><span class="estrela" aria-hidden="true">✸</span></a>
     <nav id="menu" class="menu" data-t-aria="a_secoes" aria-label="Seções">
       <a href="#sobre" data-t="m_sobre">Sobre mim</a>
-      <a href="#destaques" data-t="m_dest">Destaques</a>
+      <a href="#destaques" data-t="m_dest">Vídeos</a>
       <a href="#nichos" data-t="m_nichos">Nichos</a>
-      <a href="#marcas" data-t="m_marcas">Parcerias</a>
+      <a href="#marcas" data-t="m_marcas">Marcas</a>
       <a href="#contato" data-t="m_contato">Contato</a>
       <a href="#contato" class="btn btn-amarelo btn-p" data-t="m_bora">Bora trabalhar →</a>
     </nav>
@@ -346,7 +360,7 @@ body.travado{overflow:hidden}
     <div class="capa-txt">
       <p class="kicker">UGC CREATOR</p>
       <h1 class="nome-gigante" id="capaNome"></h1>
-      <svg class="pincelada" viewBox="0 0 400 30" preserveAspectRatio="none" aria-hidden="true"><path d="M6 16 C70 6 180 4 300 6 C340 7 380 8 396 12 C392 18 360 20 330 21 C240 24 140 22 60 26 C36 27 16 26 6 22 Z" fill="#E5482A"/><path d="M40 27 C120 23 220 23 330 19" stroke="#E5482A" stroke-width="2.5" fill="none" stroke-linecap="round" opacity=".7"/></svg>
+      <svg class="pincelada" viewBox="0 0 400 30" preserveAspectRatio="none" aria-hidden="true"><path d="M6 16 C70 6 180 4 300 6 C340 7 380 8 396 12 C392 18 360 20 330 21 C240 24 140 22 60 26 C36 27 16 26 6 22 Z" fill="#C99FA5"/><path d="M40 27 C120 23 220 23 330 19" stroke="#C99FA5" stroke-width="2.5" fill="none" stroke-linecap="round" opacity=".7"/></svg>
       <p class="linha-nicho" id="capaNicho"></p>
       <p class="frase" id="capaFrase"></p>
       <ul class="provas" id="capaProvas"></ul>
@@ -354,32 +368,19 @@ body.travado{overflow:hidden}
         <a href="#destaques" class="btn btn-amarelo" data-t="c_btn1">Ver meus melhores vídeos →</a>
         <a href="#contato" class="btn btn-preto" data-t="c_btn2">Falar comigo →</a>
       </div>
-      <!-- Selo Brilho: aluno da Rafa Chagas -->
-      <svg class="selo-brilho girar" viewBox="0 0 200 200" role="img" data-t-aria="a_brilho" aria-label="Selo Brilho, aluno Rafa Chagas">
-        <defs><path id="cBrilho" d="M100 100 m-70 0 a70 70 0 1 1 140 0 a70 70 0 1 1 -140 0"/></defs>
-        <circle cx="100" cy="100" r="98" fill="#E5482A"/>
-        <circle cx="100" cy="100" r="93" fill="none" stroke="#FBF6EA" stroke-width="1.5" stroke-dasharray="3 5"/>
-        <text fill="#FBF6EA" font-family="Inter, Arial, sans-serif" font-weight="800" font-size="22"><textPath href="#cBrilho" textLength="434" lengthAdjust="spacing" data-t="s_brilho">BRILHO ✸ ALUNO RAFA CHAGAS ✸</textPath></text>
-        <circle cx="100" cy="100" r="42" fill="#FBF6EA"/>
-        <text x="100" y="103" text-anchor="middle" dominant-baseline="middle" fill="#E5482A" font-size="58" font-family="Arial, sans-serif">✸</text>
-      </svg>
     </div>
 
     <div class="capa-foto">
       <svg class="borrao" viewBox="0 0 400 460" preserveAspectRatio="none" aria-hidden="true">
-        <path d="M58 52 C120 8 248 -6 330 34 C392 64 404 150 396 226 C390 296 412 362 366 414 C318 466 214 462 140 446 C70 430 18 384 10 306 C2 232 26 196 18 140 C12 98 26 74 58 52 Z" fill="#F2B416"/>
-        <path d="M24 392 C80 430 160 446 252 456" stroke="#F2B416" stroke-width="14" fill="none" stroke-linecap="round"/>
-        <path d="M318 14 C352 6 380 20 392 40" stroke="#F2B416" stroke-width="10" fill="none" stroke-linecap="round"/>
-        <path d="M2 210 C0 170 6 140 4 110" stroke="#F2B416" stroke-width="8" fill="none" stroke-linecap="round"/>
+        <path d="M58 52 C120 8 248 -6 330 34 C392 64 404 150 396 226 C390 296 412 362 366 414 C318 466 214 462 140 446 C70 430 18 384 10 306 C2 232 26 196 18 140 C12 98 26 74 58 52 Z" fill="#C99FA5"/>
+        
+        
+        
       </svg>
-      <svg class="pontos" viewBox="0 0 110 130" aria-hidden="true"><defs><pattern id="pt" width="14" height="14" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="2.2" fill="#151515"/></pattern></defs><rect width="110" height="130" fill="url(#pt)"/></svg>
+      <svg class="pontos" viewBox="0 0 110 130" aria-hidden="true"><defs><pattern id="pt" width="14" height="14" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="2.2" fill="#2B1F1A"/></pattern></defs><rect width="110" height="130" fill="url(#pt)"/></svg>
       <div class="moldura-foto" id="capaFoto"></div>
-      <svg class="olho" viewBox="0 0 130 90" aria-hidden="true">
-        <g stroke="#E5482A" stroke-width="4.5" stroke-linecap="round"><path d="M24 42 L14 26"/><path d="M42 32 L36 15"/><path d="M65 28 L65 9"/><path d="M88 32 L94 15"/><path d="M106 42 L116 26"/></g>
-        <path d="M10 54 Q65 10 120 54 Q65 94 10 54 Z" fill="#FBF6EA" stroke="#E5482A" stroke-width="5" stroke-linejoin="round"/>
-        <circle cx="65" cy="54" r="15" fill="#E5482A"/><circle cx="65" cy="54" r="6" fill="#151515"/><circle cx="70" cy="49" r="3.5" fill="#FBF6EA"/>
-      </svg>
-      <svg class="risco" viewBox="0 0 200 40" aria-hidden="true"><path d="M6 26 C50 10 90 28 130 14 S180 8 194 12" fill="none" stroke="#151515" stroke-width="9" stroke-linecap="round"/><path d="M16 34 C60 20 100 34 152 22" fill="none" stroke="#151515" stroke-width="3" stroke-linecap="round" opacity=".7"/></svg>
+      <svg class="olho" viewBox="0 0 90 130" aria-hidden="true"><rect x="14" y="6" width="62" height="118" rx="12" fill="#FCFAF7" stroke="#2B1F1A" stroke-width="5"/><rect x="20" y="20" width="50" height="86" rx="4" fill="#C99FA5"/><rect x="36" y="11" width="18" height="4" rx="2" fill="#2B1F1A"/><circle cx="45" cy="115" r="4" fill="#2B1F1A"/><circle cx="30" cy="30" r="5" fill="#A84B2A"/><text x="38" y="34" font-family="Inter, Arial, sans-serif" font-weight="800" font-size="11" fill="#2B1F1A">REC</text><path d="M38 52 L58 63 L38 74 Z" fill="#FCFAF7"/></svg>
+      
     </div>
   </div>
 </section>
@@ -389,21 +390,20 @@ body.travado{overflow:hidden}
   <div class="wrap sobre-grid">
     <div class="sobre-foto">
       <div class="faixa-lateral" aria-hidden="true"></div>
-      <svg class="coroa" viewBox="0 0 100 74" aria-hidden="true"><path d="M10 58 L16 20 L34 42 L50 10 L66 42 L84 20 L90 58 Z" fill="none" stroke="#151515" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><path d="M6 67 C36 62 66 69 94 63" stroke="#151515" stroke-width="4" fill="none" stroke-linecap="round"/><circle cx="16" cy="15" r="4.5" fill="#F2B416" stroke="#151515" stroke-width="2"/><circle cx="50" cy="5" r="4.5" fill="#E5482A" stroke="#151515" stroke-width="2"/><circle cx="84" cy="15" r="4.5" fill="#F2B416" stroke="#151515" stroke-width="2"/></svg>
+      <svg class="coroa" viewBox="0 0 100 74" aria-hidden="true"><path d="M10 58 L16 20 L34 42 L50 10 L66 42 L84 20 L90 58 Z" fill="none" stroke="#2B1F1A" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><path d="M6 67 C36 62 66 69 94 63" stroke="#2B1F1A" stroke-width="4" fill="none" stroke-linecap="round"/><circle cx="16" cy="15" r="4.5" fill="#C99FA5" stroke="#2B1F1A" stroke-width="2"/><circle cx="50" cy="5" r="4.5" fill="#A84B2A" stroke="#2B1F1A" stroke-width="2"/><circle cx="84" cy="15" r="4.5" fill="#C99FA5" stroke="#2B1F1A" stroke-width="2"/></svg>
       <div class="moldura-sobre" id="sobreFoto"></div>
-      <svg class="circulo-amarelo" viewBox="0 0 200 200" role="img" data-t-aria="a_aluno" aria-label="Aluno da Rafa Chagas, formado no método">
+      <svg class="circulo-amarelo" viewBox="0 0 200 200" role="img" data-t-aria="a_aluno" aria-label="UGC creator de beleza, moda e tech">
         <defs><path id="cAluno" d="M100 100 m-70 0 a70 70 0 1 1 140 0 a70 70 0 1 1 -140 0"/></defs>
-        <circle cx="100" cy="100" r="96" fill="#F2B416" stroke="#151515" stroke-width="3"/>
-        <text fill="#151515" font-family="Inter, Arial, sans-serif" font-weight="800" font-size="15"><textPath href="#cAluno" textLength="434" lengthAdjust="spacing" data-t="s_aluno">ALUNO DA RAFA CHAGAS · FORMADO NO MÉTODO ✸</textPath></text>
-        <text x="100" y="100" text-anchor="middle" dominant-baseline="middle" fill="#151515" font-family="Caveat, cursive" font-weight="700" font-size="40">Brilho!</text>
+        <circle cx="100" cy="100" r="96" fill="#C99FA5" stroke="#2B1F1A" stroke-width="3"/>
+        <text fill="#2B1F1A" font-family="Inter, Arial, sans-serif" font-weight="800" font-size="15"><textPath href="#cAluno" textLength="434" lengthAdjust="spacing" data-t="s_aluno">UGC CREATOR ✸ BELEZA · MODA · TECH ✸</textPath></text>
+        <text x="100" y="100" text-anchor="middle" dominant-baseline="middle" fill="#2B1F1A" font-family="Caveat, cursive" font-weight="700" font-size="40">UGC!</text>
       </svg>
     </div>
     <div class="sobre-txt">
       <p class="kicker" data-t="k_sobre">SOBRE MIM</p>
-      <h2 class="titulo"><span data-t="t_sobre1">Conteúdo com estratégia. Vídeo com</span> <span class="mao verm sub"><span data-t="t_sobre2">alma.</span><svg viewBox="0 0 200 16" preserveAspectRatio="none" aria-hidden="true"><path d="M3 10 C40 3 80 14 120 7 S175 4 197 9" fill="none" stroke="#E5482A" stroke-width="3.5" stroke-linecap="round" vector-effect="non-scaling-stroke"/><path d="M12 15 C60 10 120 16 190 12" fill="none" stroke="#E5482A" stroke-width="2" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg></span></h2>
+      <h2 class="titulo"><span data-t="t_sobre1">Conteúdo com estratégia. Vídeo com</span> <span class="mao verm sub"><span data-t="t_sobre2">alma.</span><svg viewBox="0 0 200 16" preserveAspectRatio="none" aria-hidden="true"><path d="M3 10 C40 3 80 14 120 7 S175 4 197 9" fill="none" stroke="#A84B2A" stroke-width="3.5" stroke-linecap="round" vector-effect="non-scaling-stroke"/><path d="M12 15 C60 10 120 16 190 12" fill="none" stroke="#A84B2A" stroke-width="2" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg></span></h2>
       <div id="sobreTexto"></div>
       <p class="assinatura" id="assinatura"></p>
-      <p class="selo-metodo"><b>✸</b> <span data-t="s_metodo">Formado no Método Profissão do Futuro · aluno da Rafa Chagas</span></p>
     </div>
   </div>
 
@@ -417,16 +417,15 @@ body.travado{overflow:hidden}
 </section>
 
 <!-- faixa com as marcas atendidas, rolando devagar -->
-<div class="faixa-marcas" data-t-aria="p_atendidas" aria-label="Marcas e parcerias"><div class="trilho" id="trilho"></div></div>
+<div class="faixa-marcas" data-t-aria="p_atendidas" aria-label="Marcas divulgadas"><div class="trilho" id="trilho"></div></div>
 
 <!-- 3. DESTAQUES -->
 <section id="destaques" class="destaques">
   <div class="wrap dest-grid">
     <div class="dest-txt">
-      <p class="kicker" data-t="k_dest">DESTAQUES</p>
-      <h2 class="titulo" data-t="t_dest">Meus melhores vídeos</h2>
-      <svg class="onda" viewBox="0 0 150 20" aria-hidden="true"><path d="M3 10 q9 -12 18 0 t18 0 t18 0 t18 0 t18 0 t18 0 t18 0 t18 0" stroke="#E5482A" stroke-width="4" fill="none" stroke-linecap="round"/></svg>
-      <p class="texto" data-t="p_dest">Os três que mais mostram o meu trabalho. Clique pra assistir com som.</p>
+      <p class="kicker" data-t="k_dest">PORTFÓLIO EM VÍDEO</p>
+      <h2 class="titulo" data-t="t_dest">Veja na prática</h2>
+      <p class="texto" data-t="p_dest">Clique no vídeo para assistir com som.</p>
       <a href="#contato" class="btn btn-amarelo" data-t="b_dest">Quero um assim →</a>
     </div>
     <div class="dvideos" id="dvideos"></div>
@@ -437,7 +436,7 @@ body.travado{overflow:hidden}
 <section id="nichos" class="nichos">
   <div class="wrap">
     <p class="kicker" data-t="k_nichos">CONTEÚDO POR NICHOS</p>
-    <h2 class="titulo"><span data-t="t_nichos1">Ache o vídeo do</span> <span class="mao sub"><span data-t="t_nichos2">seu nicho</span><svg viewBox="0 0 200 16" preserveAspectRatio="none" aria-hidden="true"><path d="M3 10 C40 3 80 14 120 7 S175 4 197 9" fill="none" stroke="#E5482A" stroke-width="3.5" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg></span></h2>
+    <h2 class="titulo"><span data-t="t_nichos1">Ache o vídeo do</span> <span class="mao sub"><span data-t="t_nichos2">seu nicho</span><svg viewBox="0 0 200 16" preserveAspectRatio="none" aria-hidden="true"><path d="M3 10 C40 3 80 14 120 7 S175 4 197 9" fill="none" stroke="#A84B2A" stroke-width="3.5" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg></span></h2>
     <div class="abas" role="tablist" id="abas" data-t-aria="m_nichos" aria-label="Nichos"></div>
     <p class="aviso" id="avisoNicho" hidden data-t="aviso">mínimo 3 vídeos: com menos, tire o nicho</p>
     <div class="ngrid" id="ngrid" role="tabpanel"></div>
@@ -448,14 +447,14 @@ body.travado{overflow:hidden}
 <section id="marcas" class="falam escura">
   <svg class="selo-feedback girar" id="seloFeedback" viewBox="0 0 200 200" role="img" aria-label="Feedback real">
     <defs><path id="cFeed" d="M100 100 m-70 0 a70 70 0 1 1 140 0 a70 70 0 1 1 -140 0"/></defs>
-    <circle cx="100" cy="100" r="98" fill="#FBF6EA"/>
-    <text fill="#E5482A" font-family="Inter, Arial, sans-serif" font-weight="800" font-size="20"><textPath href="#cFeed" textLength="434" lengthAdjust="spacing">FEEDBACK ✸ REAL ✸ FEEDBACK ✸ REAL ✸</textPath></text>
-    <text x="100" y="103" text-anchor="middle" dominant-baseline="middle" fill="#E5482A" font-size="58" font-family="Arial, sans-serif">✸</text>
+    <circle cx="100" cy="100" r="98" fill="#FCFAF7"/>
+    <text fill="#A84B2A" font-family="Inter, Arial, sans-serif" font-weight="800" font-size="20"><textPath href="#cFeed" textLength="434" lengthAdjust="spacing">FEEDBACK ✸ REAL ✸ FEEDBACK ✸ REAL ✸</textPath></text>
+    <text x="100" y="103" text-anchor="middle" dominant-baseline="middle" fill="#A84B2A" font-size="58" font-family="Arial, sans-serif">✸</text>
   </svg>
   <div class="wrap">
     <h2 class="titulo-branco" id="tituloFalam"><span class="aspas" aria-hidden="true">“</span><span data-t="t_falam">O que as marcas falam</span></h2>
     <div class="elogios" id="elogios"></div>
-    <p class="atendidas-tit" data-t="p_atendidas">Marcas e parcerias</p>
+    <p class="atendidas-tit" data-t="p_atendidas">Marcas divulgadas</p>
     <ul class="atendidas" id="atendidas"></ul>
   </div>
 </section>
@@ -466,7 +465,7 @@ body.travado{overflow:hidden}
     <div class="wrap contato-grid" id="contatoGrid">
       <div>
         <p class="mao chamado" data-t="chamado">bora trabalhar juntas?</p>
-        <h2 class="titulo"><span data-t="t_cont1">Bora fazer um vídeo que</span> <span class="sub"><span data-t="t_cont2">vende?</span><svg viewBox="0 0 200 16" preserveAspectRatio="none" aria-hidden="true"><path d="M3 10 C40 3 80 14 120 7 S175 4 197 9" fill="none" stroke="#151515" stroke-width="3.5" stroke-linecap="round" vector-effect="non-scaling-stroke"/><path d="M12 15 C60 10 120 16 190 12" fill="none" stroke="#151515" stroke-width="2" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg></span></h2>
+        <h2 class="titulo"><span data-t="t_cont1">Bora fazer um vídeo que</span> <span class="sub"><span data-t="t_cont2">vende?</span><svg viewBox="0 0 200 16" preserveAspectRatio="none" aria-hidden="true"><path d="M3 10 C40 3 80 14 120 7 S175 4 197 9" fill="none" stroke="#2B1F1A" stroke-width="3.5" stroke-linecap="round" vector-effect="non-scaling-stroke"/><path d="M12 15 C60 10 120 16 190 12" fill="none" stroke="#2B1F1A" stroke-width="2" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg></span></h2>
         <p class="texto" data-t="p_cont">Me conta do seu produto que eu te mando a ideia de roteiro e o orçamento.</p>
         <div class="botoes">
           <a id="btnContato" class="btn btn-preto" target="_blank" rel="noopener">Chamar no WhatsApp →</a>
@@ -474,7 +473,7 @@ body.travado{overflow:hidden}
         </div>
       </div>
       <div class="form-lado">
-        <svg class="explosao" viewBox="0 0 200 200" aria-hidden="true"><polygon id="explosaoPts" fill="#E5482A" stroke="#151515" stroke-width="3" stroke-linejoin="round"/><text x="100" y="104" text-anchor="middle" dominant-baseline="middle" fill="#FBF6EA" font-family="Caveat, cursive" font-weight="700" font-size="44" transform="rotate(-10 100 100)" data-t="explosao">bora!</text></svg>
+        <svg class="explosao" viewBox="0 0 200 200" aria-hidden="true"><polygon id="explosaoPts" fill="#A84B2A" stroke="#2B1F1A" stroke-width="3" stroke-linejoin="round"/><text x="100" y="104" text-anchor="middle" dominant-baseline="middle" fill="#FCFAF7" font-family="Caveat, cursive" font-weight="700" font-size="44" transform="rotate(-10 100 100)" data-t="explosao">bora!</text></svg>
         <form class="orcamento" id="orcamento" hidden novalidate>
           <label><span data-t="f_nome">Seu nome</span><input name="nome" required autocomplete="name"></label>
           <label><span data-t="f_empresa">Empresa</span><input name="empresa" required autocomplete="organization"></label>
@@ -502,7 +501,7 @@ body.travado{overflow:hidden}
 <footer class="rodape">
   <div class="wrap">
     <span class="rod-nome"><span id="rodNome"></span> <span class="estrela" aria-hidden="true">✸</span></span>
-    <p data-t="rodape">UGC creator · aluno da Rafa Chagas</p>
+    <p data-t="rodape">UGC creator · beleza, moda e tech</p>
     <a href="#capa" class="voltar-inicio" data-t="inicio">Voltar ao início ↑</a>
   </div>
 </footer>
@@ -534,20 +533,18 @@ let idioma = 'pt';
 const TXT = {
   pt: {
     titulo_pag: 'portfólio UGC', descricao: 'UGC creator de beleza, skincare, moda, casa, suplementos e tech. Eu gravo com foco em conversão.',
-    a_secoes: 'Seções', a_menu: 'Abrir menu', m_sobre: 'Sobre mim', m_dest: 'Destaques', m_nichos: 'Nichos', m_marcas: 'Parcerias', t_falam: 'O que as marcas falam', m_contato: 'Contato', m_bora: 'Bora trabalhar →',
+    a_secoes: 'Seções', a_menu: 'Abrir menu', m_sobre: 'Sobre mim', m_dest: 'Vídeos', m_nichos: 'Nichos', m_marcas: 'Marcas', t_falam: 'O que as marcas falam', m_contato: 'Contato', m_bora: 'Bora trabalhar →',
     c_btn1: 'Ver meus melhores vídeos →', c_btn2: 'Falar comigo →', ugc_de: 'UGC creator de ',
-    a_brilho: 'Selo Brilho, aluno Rafa Chagas', s_brilho: 'BRILHO ✸ ALUNO RAFA CHAGAS ✸',
-    a_aluno: 'Aluno da Rafa Chagas, formado no método', s_aluno: 'ALUNO DA RAFA CHAGAS · FORMADO NO MÉTODO ✸',
+    a_aluno: 'UGC creator de beleza, moda e tech', s_aluno: 'UGC CREATOR ✸ BELEZA · MODA · TECH ✸',
     k_sobre: 'SOBRE MIM', t_sobre1: 'Conteúdo com estratégia. Vídeo com', t_sobre2: 'alma.',
-    s_metodo: 'Formado no Método Profissão do Futuro · aluno da Rafa Chagas',
-    f_tit1: 'O que eu faço pela', f_tit2: 'sua marca', p_atendidas: 'Marcas e parcerias',
-    k_dest: 'DESTAQUES', t_dest: 'Meus melhores vídeos', p_dest: 'Os três que mais mostram o meu trabalho. Clique pra assistir com som.', b_dest: 'Quero um assim →',
+    f_tit1: 'O que eu faço pela', f_tit2: 'sua marca', p_atendidas: 'Marcas divulgadas',
+    k_dest: 'PORTFÓLIO EM VÍDEO', t_dest: 'Veja na prática', p_dest: 'Clique no vídeo para assistir com som.', b_dest: 'Quero um assim →',
     k_nichos: 'CONTEÚDO POR NICHOS', t_nichos1: 'Ache o vídeo do', t_nichos2: 'seu nicho', aviso: 'mínimo 3 vídeos: com menos, tire o nicho',
     chamado: 'bora trabalhar juntas?', t_cont1: 'Bora fazer um vídeo que', t_cont2: 'vende?', p_cont: 'Me conta do seu produto que eu te mando a ideia de roteiro e o orçamento.', explosao: 'bora!',
     f_nome: 'Seu nome', f_empresa: 'Empresa', f_produto: 'Produto', f_prazo: 'Prazo', ph_produto: 'Ex.: sérum facial', ph_prazo: 'Ex.: até dia 20',
     f_enviar: 'Pedir orçamento →', f_enviando: 'Enviando…', f_ok: 'Recebi! Te chamo em breve.', f_erro1: 'Ops, não foi.', f_erro2: 'Me chama direto por aqui:',
     inicio: 'Voltar ao início ↑', a_inicio: 'Voltar ao início',
-    t_duvidas: 'Dúvidas rápidas', rodape: 'UGC creator · aluno da Rafa Chagas', a_video: 'Vídeo', a_fechar: 'Fechar vídeo',
+    t_duvidas: 'Dúvidas rápidas', rodape: 'UGC creator · beleza, moda e tech', a_video: 'Vídeo', a_fechar: 'Fechar vídeo',
     btn_wa: 'Chamar no WhatsApp →', btn_email: 'Mandar e-mail →', a_wa: 'Falar no WhatsApp', a_email: 'Mandar e-mail',
     msg: 'Oi, {nome}! Vi seu portfólio e quero conversar sobre vídeos pra minha marca.', assunto: 'Vídeos UGC pra minha marca',
     assistir: 'Assistir: ', video: 'vídeo', foto_de: 'Foto de ', trabalhando: ' trabalhando', print_de: 'Print do depoimento de ',
@@ -561,20 +558,18 @@ const TXT = {
   },
   en: {
     titulo_pag: 'UGC portfolio', descricao: 'UGC creator for beauty, skincare, fashion, home, supplements and tech. I film with a focus on conversion.',
-    a_secoes: 'Sections', a_menu: 'Open menu', m_sobre: 'About me', m_dest: 'Highlights', m_nichos: 'Niches', m_marcas: 'Partners', t_falam: 'What brands say', m_contato: 'Contact', m_bora: "Let's work →",
+    a_secoes: 'Sections', a_menu: 'Open menu', m_sobre: 'About me', m_dest: 'Videos', m_nichos: 'Niches', m_marcas: 'Brands', t_falam: 'What brands say', m_contato: 'Contact', m_bora: "Let's work →",
     c_btn1: 'See my best videos →', c_btn2: 'Talk to me →', ugc_de: 'UGC creator for ',
-    a_brilho: 'Brilho seal, Rafa Chagas student', s_brilho: 'BRILHO ✸ RAFA CHAGAS STUDENT ✸',
-    a_aluno: 'Rafa Chagas student, method graduate', s_aluno: 'RAFA CHAGAS STUDENT · METHOD GRADUATE ✸',
+    a_aluno: 'UGC creator for beauty, fashion and tech', s_aluno: 'UGC CREATOR ✸ BEAUTY · FASHION · TECH ✸',
     k_sobre: 'ABOUT ME', t_sobre1: 'Content with strategy. Videos with', t_sobre2: 'soul.',
-    s_metodo: 'Profissão do Futuro Method graduate · Rafa Chagas student',
-    f_tit1: 'What I do for', f_tit2: 'your brand', p_atendidas: 'Brands & partnerships',
-    k_dest: 'HIGHLIGHTS', t_dest: 'My best videos', p_dest: 'The three that best show my work. Click to watch with sound.', b_dest: 'I want one like this →',
+    f_tit1: 'What I do for', f_tit2: 'your brand', p_atendidas: 'Brands featured',
+    k_dest: 'VIDEO PORTFOLIO', t_dest: 'See it in action', p_dest: 'Click a video to watch it with sound.', b_dest: 'I want one like this →',
     k_nichos: 'CONTENT BY NICHE', t_nichos1: 'Find videos for', t_nichos2: 'your niche', aviso: 'minimum 3 videos: with fewer, remove the niche',
     chamado: "shall we work together?", t_cont1: "Let's make a video that", t_cont2: 'sells?', p_cont: "Tell me about your product and I'll send you a script idea and a quote.", explosao: 'deal!',
     f_nome: 'Your name', f_empresa: 'Company', f_produto: 'Product', f_prazo: 'Deadline', ph_produto: 'E.g.: face serum', ph_prazo: 'E.g.: by the 20th',
     f_enviar: 'Get a quote →', f_enviando: 'Sending…', f_ok: "Got it! I'll get back to you soon.", f_erro1: "Oops, it didn't go through.", f_erro2: 'Message me directly here:',
     inicio: 'Back to top ↑', a_inicio: 'Back to top',
-    t_duvidas: 'Quick questions', rodape: 'UGC creator · Rafa Chagas student', a_video: 'Video', a_fechar: 'Close video',
+    t_duvidas: 'Quick questions', rodape: 'UGC creator · beauty, fashion and tech · native Brazilian Portuguese', a_video: 'Video', a_fechar: 'Close video',
     btn_wa: 'Message me on WhatsApp →', btn_email: 'Send an e-mail →', a_wa: 'Message on WhatsApp', a_email: 'Send an e-mail',
     msg: "Hi, {nome}! I saw your portfolio and I'd like to talk about videos for my brand.", assunto: 'UGC videos for my brand',
     assistir: 'Watch: ', video: 'video', foto_de: 'Photo of ', trabalhando: ' at work', print_de: 'Screenshot of the testimonial from ',
@@ -633,7 +628,7 @@ const ICONES = {
   roteiro: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 12h7M9 16h7"/><path d="M9 8h2"/></svg>',
   edicao: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M10 9.5l4.5 2.5-4.5 2.5z" fill="currentColor"/></svg>',
   whatsapp: '<svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z" fill="#fff"/><path d="M8.6 7.3c.2-.4.5-.4.8-.4h.6c.2 0 .4 0 .6.5l.8 1.9c.1.2.1.4 0 .6l-.5.7c-.1.2-.2.3 0 .6.4.7 1 1.4 1.6 1.9.7.6 1.4.9 1.8 1.1.2.1.4.1.5-.1l.8-.9c.2-.2.3-.2.6-.1l1.8.9c.3.1.4.2.4.4 0 .3 0 1-.4 1.6-.4.6-1.4 1.1-2 1.1-.6 0-1.3.2-4-1.1-2.6-1.3-4.3-4-4.4-4.2-.1-.2-1-1.4-1-2.7 0-1.3.6-1.9.9-2.2z" fill="#25D366"/></svg>',
-  email: '<svg viewBox="0 0 24 24" fill="none" stroke="#151515" stroke-width="2" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>'
+  email: '<svg viewBox="0 0 24 24" fill="none" stroke="#2B1F1A" stroke-width="2" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>'
 };
 
 function esc(s) {
@@ -1052,7 +1047,7 @@ const DADOS = {
   // Os 3 números da capa (aparecem também na faixa preta).
   provas: [
     { numero: "100+", texto: { pt: "vídeos gravados", en: "videos filmed" } },
-    { numero: "20", texto: { pt: "marcas atendidas", en: "brands served" } },
+    { numero: "30+", texto: { pt: "marcas divulgadas", en: "brands featured" } },
     { numero: { pt: "3 dias", en: "3 days" }, texto: { pt: "prazo de entrega", en: "turnaround" } }
   ],
 
@@ -1066,7 +1061,10 @@ const DADOS = {
       pt: "Sou a Sheila Tognetti, UGC creator em Ribeirão Pires (SP). Crio vídeos de beleza, skincare, maquiagem, cabelo, moda, casa e decoração, suplementos e tech, sempre gravando com foco em conversão.",
       en: "I'm Sheila Tognetti, a UGC creator based in Ribeirão Pires, Brazil. I make videos for beauty, skincare, makeup, hair, fashion, home & decor, supplements and tech, always filming with a focus on conversion."
     },
-    ""
+    {
+      pt: "Estudei pedagogia e trabalhei dois anos como auxiliar de sala na rede pública. Por isso sei explicar de um jeito simples, que prende a atenção. Tenho estrutura própria de gravação e entrego o vídeo pronto: roteiro, gravação e edição.",
+      en: "I studied education and worked for two years as a classroom assistant in public schools, so I know how to explain things simply and keep people watching. I have my own filming setup and deliver ready-to-use videos: script, filming and editing. Content creator for the Brazilian market: native Brazilian Portuguese videos. Comfortable working with English-language apps and briefs."
+    }
   ],
 
   // Os 3 diferenciais da faixa preta. icone: "alvo", "roteiro" ou "edicao".
@@ -1087,7 +1085,7 @@ const DADOS = {
   // video: arquivo .mp4 | capa: imagem opcional antes de tocar | res: resultado real (ex.: "116 vendas"), ou ""
   destaques: [
     { titulo: { pt: "Campanha Grupo Boticário · Eudora", en: "Grupo Boticário campaign · Eudora" },
-      nicho: { pt: "Beleza", en: "Beauty" }, formato: "ADS", video: "midia/destaques/1.mp4", capa: "", res: "" },
+      nicho: { pt: "Beleza", en: "Beauty" }, formato: "ADS", video: "midia/destaques/1.mp4", capa: "midia/capas/destaque-1.jpg", res: "" },
     { titulo: { pt: "ASMR Dove no banho", en: "Dove shower ASMR" },
       nicho: "Skincare", formato: { pt: "nativo", en: "native" }, video: "midia/destaques/2.mp4", capa: "", res: "" },
     { titulo: { pt: "Review fone bluetooth", en: "Bluetooth earbuds review" },
@@ -1101,8 +1099,8 @@ const DADOS = {
   // O link ?c=nome-do-nicho abre direto na aba (ex.: ?c=casa-e-decoracao).
   nichos: [
     { nome: { pt: "Beleza", en: "Beauty" }, videos: [
-      { titulo: { pt: "Campanha Grupo Boticário · Eudora", en: "Grupo Boticário campaign · Eudora" }, formato: "ADS", video: "midia/destaques/1.mp4" },
-      { titulo: { pt: "Óleo capilar contra frizz", en: "Anti-frizz hair oil" }, formato: "review", video: "midia/nichos/beleza/1.mp4" },
+      { titulo: { pt: "Campanha Grupo Boticário · Eudora", en: "Grupo Boticário campaign · Eudora" }, formato: "ADS", video: "midia/destaques/1.mp4", capa: "midia/capas/destaque-1.jpg" },
+      { titulo: { pt: "Óleo capilar Spoiler contra frizz", en: "Spoiler anti-frizz hair oil" }, formato: "review", video: "midia/nichos/beleza/1.mp4" },
       { titulo: { pt: "ASMR Dove no banho", en: "Dove shower ASMR" }, formato: { pt: "nativo", en: "native" }, video: "midia/destaques/2.mp4" } ] },
     { nome: "Skincare", videos: [] },
     { nome: { pt: "Maquiagem", en: "Makeup" }, videos: [] },
@@ -1111,11 +1109,10 @@ const DADOS = {
     { nome: { pt: "Casa e decoração", en: "Home & decor" }, videos: [
       { titulo: { pt: "Churrasco na air fryer", en: "BBQ in the air fryer" }, formato: "tutorial", video: "midia/nichos/casa-e-decoracao/1.mp4" },
       { titulo: { pt: "Parafusadeira em casa", en: "Cordless drill at home" }, formato: { pt: "nativo", en: "native" }, video: "midia/nichos/casa-e-decoracao/2.mp4" },
-      { titulo: "TAU", formato: { pt: "nativo", en: "native" }, video: "midia/nichos/casa-e-decoracao/3.mp4" } ] },
+      { titulo: { pt: "Luminária aurora boreal", en: "Aurora light projector" }, formato: "POV", video: "midia/nichos/casa-e-decoracao/3.mp4", capa: "midia/capas/casa-3.jpg" } ] },
     { nome: { pt: "Suplementos", en: "Supplements" }, videos: [] },
     { nome: "Tech", videos: [
       { titulo: { pt: "Review fone bluetooth", en: "Bluetooth earbuds review" }, formato: "review", video: "midia/destaques/3.mp4" },
-      { titulo: { pt: "Unboxing microfone sem fio", en: "Wireless mic unboxing" }, formato: "unboxing", video: "midia/nichos/tech/1.mp4" },
       { titulo: { pt: "Mini tripé na prática", en: "Mini tripod in action" }, formato: "review", video: "midia/nichos/tech/2.mp4" },
       { titulo: { pt: "Review softbox", en: "Softbox review" }, formato: "review", video: "midia/nichos/tech/3.mp4" },
       { titulo: { pt: "Suporte peitoral pro celular", en: "Chest phone mount" }, formato: "review", video: "midia/nichos/tech/4.mp4" } ] }
@@ -1134,20 +1131,40 @@ const DADOS = {
   marcas: [
     { nome: "L'Oréal", logo: "" },
     { nome: "Dove", logo: "" },
-    { nome: "AlwaysFit", logo: "" },
     { nome: "Grupo Boticário", logo: "" },
+    { nome: "MAC", logo: "" },
+    { nome: "Principia", logo: "" },
+    { nome: "Xiaomi", logo: "" },
+    { nome: "Mondial", logo: "" },
+    { nome: "Ulanzi", logo: "" },
+    { nome: "Hollyland", logo: "" },
+    { nome: "Cimed", logo: "" },
+    { nome: "Johnson's", logo: "" },
+    { nome: "Saint Germain", logo: "" },
+    { nome: "Max Titanium", logo: "" },
+    { nome: "AlwaysFit", logo: "" },
+    { nome: "Romantic Crown", logo: "" },
+    { nome: "Agratto", logo: "" },
+    { nome: "BFF Wear", logo: "" },
+    { nome: "Gold Spell", logo: "" },
+    { nome: "Fashion Gold", logo: "" },
     { nome: "TIM House", logo: "" },
-    { nome: "Creator ADS", logo: "" },
-    { nome: "TikTok Shop", logo: "" }
+    { nome: "Barbous", logo: "" },
+    { nome: "Gokoco", logo: "" },
+    { nome: "Coala", logo: "" },
+    { nome: "Spoiler", logo: "" }
   ],
 
   // As 4 dúvidas do contato. resposta "" vira lacuna com a dica.
   duvidas: [
-    { pergunta: { pt: "Onde posso usar o conteúdo?", en: "Where can I use the content?" }, resposta: "",
+    { pergunta: { pt: "Onde posso usar o conteúdo?", en: "Where can I use the content?" },
+      resposta: { pt: "Uso orgânico nas redes da marca já está incluso. Anúncio pago, site e e-commerce eu orço à parte.", en: "Organic use on the brand's channels is included. Paid ads, website and e-commerce are quoted separately." },
       dica: { pt: "Ex.: anúncios pagos, orgânico, site, e-commerce", en: "E.g.: paid ads, organic, website, e-commerce" } },
-    { pergunta: { pt: "Por quanto tempo?", en: "For how long?" }, resposta: "",
+    { pergunta: { pt: "Por quanto tempo?", en: "For how long?" },
+      resposta: { pt: "Para anúncios, 30, 60 ou 90 dias, e o valor muda conforme o período. Uso vitalício, sob consulta.", en: "For ads: 30, 60 or 90 days, priced by period. Lifetime use on request." },
       dica: { pt: "Ex.: 30, 90 dias ou vitalício (e se muda o preço)", en: "E.g.: 30, 90 days or lifetime (and whether the price changes)" } },
-    { pergunta: { pt: "Tem exclusividade?", en: "Is there exclusivity?" }, resposta: "",
+    { pergunta: { pt: "Tem exclusividade?", en: "Is there exclusivity?" },
+      resposta: { pt: "Por padrão, não. Se a marca quiser exclusividade, combinamos o prazo e o valor.", en: "Not by default. If you need exclusivity, we agree on the period and the price." },
       dica: { pt: "Ex.: grava pra concorrente? Por quanto tempo não?", en: "E.g.: do you film for competitors? For how long not?" } },
     { pergunta: { pt: "Qual o prazo?", en: "What is the turnaround?" }, resposta: { pt: "Entrego em até 3 dias.", en: "I deliver within 3 days." }, dica: "" }
   ]
