@@ -270,6 +270,10 @@ body.travado{overflow:hidden}
 .voltar-inicio{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--creme2);text-decoration:none;border-bottom:2px solid var(--verm);padding-bottom:2px}
 .voltar-inicio:hover{color:var(--amarelo)}
 
+/* some quando passaria por cima de foto ou vídeo */
+.wa-fixo{transition:opacity .2s,visibility .2s}
+.wa-fixo.recuado,.topo-fixo.recuado{opacity:0;visibility:hidden}
+
 /* ---------- player grande ---------- */
 .player{position:fixed;inset:0;z-index:100;background:rgba(43,31,26,.9);display:flex;align-items:center;justify-content:center;padding:20px}
 .player video{height:min(88vh,calc(92vw * 16 / 9));width:auto;max-width:92vw;aspect-ratio:9/16;background:#000;border-radius:10px;border:4px solid var(--amarelo)}
@@ -314,11 +318,9 @@ body.travado{overflow:hidden}
   .sobre-foto{margin-bottom:40px}
   .numeros strong{font-size:34px}
   .numeros span{font-size:12px}
-  .dvideos{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;margin:0 -16px;padding:0 16px 10px;align-items:flex-end;scrollbar-width:none}
-  .dvideos::-webkit-scrollbar{display:none}
-  .dvideos .vcard{flex:0 0 66%;scroll-snap-align:center}
-  .dvideos .vcard.grande{flex-basis:76%}
-  .abas{flex-wrap:nowrap;overflow-x:auto;margin:0 -16px 20px;padding:0 16px 6px;scrollbar-width:none}
+  .dvideos{grid-template-columns:repeat(2,1fr);gap:16px 12px;align-items:start}
+  .dvideos .vcard.grande{grid-column:1/-1}
+  .aba{padding:10px 14px;font-size:12px}
   .ngrid{grid-template-columns:repeat(2,1fr);gap:12px}
   .ngrid .vt{font-size:12px}
   .titulo-branco{max-width:100%;padding-right:120px}
@@ -529,7 +531,7 @@ body.travado{overflow:hidden}
 
 <div class="player" id="player" hidden role="dialog" aria-modal="true" data-t-aria="a_video" aria-label="Vídeo">
   <button class="fechar" id="fechar" data-t-aria="a_fechar" aria-label="Fechar vídeo">×</button>
-  <video id="playerVideo" controls playsinline></video>
+  <video id="playerVideo" controls playsinline preload="auto"></video>
 </div>
 
 <script>
@@ -701,9 +703,10 @@ function cardVideo(v, op) {
   let midia;
   if (toca) {
     const auto = op.auto ? ' autoplay' : '';
-    // com capa, sem #t=0.1: senão o navegador troca a capa pelo quadro do vídeo
+    // com capa: sem #t=0.1 (senão o navegador troca a capa pelo quadro do vídeo) e sem baixar nada
+    // antes do toque (assim a internet fica livre pro vídeo que a pessoa abriu)
     const poster = v.capa ? ' poster="' + esc(v.capa) + '"' : '';
-    midia = '<video src="' + esc(caminho) + (v.capa ? '' : '#t=0.1') + '" preload="metadata" muted loop playsinline' + auto + poster + '></video>' +
+    midia = '<video src="' + esc(caminho) + (v.capa ? '' : '#t=0.1') + '" preload="' + (v.capa ? 'none' : 'metadata') + '" muted loop playsinline' + auto + poster + '></video>' +
       '<span class="play-ico">' + ICONES.play + '</span>';
   } else if (caminho) {
     console.warn('Esse link não toca na tag video. Troque por um arquivo .mp4 na pasta midia:', caminho);
@@ -719,7 +722,7 @@ function cardVideo(v, op) {
   const nomeEvento = emPt(v.titulo) || op.nomeReserva || caminho;
   return '<figure class="vcard ' + (op.cor || '') + (op.grande ? ' grande' : '') + (toca ? '' : ' falta') + '"' +
     ' data-dica="' + esc(op.dica) + '" data-caminho="' + esc(caminho) + '" data-titulo="' + esc(nomeEvento) + '"' +
-    (toca ? ' data-video="' + esc(caminho) + '" tabindex="0" role="button" aria-label="' + esc(tr('assistir') + (t(v.titulo) || tr('video'))) + '"' : '') + '>' +
+    (toca ? ' data-video="' + esc(caminho) + '" data-capa="' + esc(v.capa || '') + '" tabindex="0" role="button" aria-label="' + esc(tr('assistir') + (t(v.titulo) || tr('video'))) + '"' : '') + '>' +
     '<div class="vbox">' + midia + res + '</div>' +
     '<figcaption><span class="vt"><span>' + titulo + '</span><b aria-hidden="true">→</b></span><span class="vmeta">' + meta + '</span></figcaption>' +
     '</figure>';
@@ -747,14 +750,18 @@ function ligarVideos(root, aoFaltar) {
 
 /* ---------- player grande ---------- */
 let destaque1Visivel = false;
-function abrirPlayer(src, titulo) {
+function abrirPlayer(src, titulo, capa) {
   document.querySelectorAll('.vcard video').forEach((v) => v.pause());
   const pv = $('#playerVideo');
+  if (capa) pv.poster = capa; else pv.removeAttribute('poster');
   pv.src = src;
   pv.muted = false;
   $('#player').hidden = false;
   document.body.classList.add('travado');
-  pv.play().catch(() => {});
+  // toca no primeiro toque; se o navegador barrar o som, começa mudo (o som liga no controle)
+  pv.play().catch((e) => {
+    if (e && e.name === 'NotAllowedError' && !$('#player').hidden) { pv.muted = true; pv.play().catch(() => {}); }
+  });
   $('#fechar').focus();
   // métrica: qual vídeo foi aberto (só se o Umami estiver carregado)
   try {
@@ -774,7 +781,7 @@ function fecharPlayer() {
 let nichoAtual = 0;
 function mostrarNicho(i, atualizarLink) {
   nichoAtual = i;
-  document.querySelectorAll('#abas .aba').forEach((b, j) => b.setAttribute('aria-selected', j === i ? 'true' : 'false'));
+  document.querySelectorAll('#abas .aba').forEach((b) => b.setAttribute('aria-selected', Number(b.dataset.i) === i ? 'true' : 'false'));
   const n = DADOS.nichos[i];
   const nomePt = emPt(n.nome); // pasta e link ?c= sempre pelo nome em português
   const pasta = 'midia/nichos/' + slug(nomePt) + '/';
@@ -847,6 +854,23 @@ function iniciar() {
     if (nome) nome.focus({ preventScroll: true });
   });
 
+  // WhatsApp e voltar ao início saem da frente das fotos e dos vídeos
+  const flutuantes = [$('#waFixo'), topo];
+  let recuoPedido = false;
+  const recuar = () => {
+    recuoPedido = false;
+    const areas = Array.from(document.querySelectorAll('.capa-foto,.sobre-foto,#dvideos,#ngrid')).map((x) => x.getBoundingClientRect());
+    flutuantes.forEach((b) => {
+      const r = b.getBoundingClientRect();
+      b.classList.toggle('recuado', areas.some((a) => r.left < a.right && r.right > a.left && r.top < a.bottom && r.bottom > a.top));
+    });
+  };
+  const pedirRecuo = () => { if (!recuoPedido) { recuoPedido = true; requestAnimationFrame(recuar); } };
+  window.addEventListener('scroll', pedirRecuo, { passive: true });
+  window.addEventListener('resize', pedirRecuo);
+  window.addEventListener('load', pedirRecuo);
+  if ('ResizeObserver' in window) new ResizeObserver(pedirRecuo).observe(document.body);
+
   // botão de idioma
   document.querySelectorAll('.lang button').forEach((b) => b.addEventListener('click', () => trocarIdioma(b.dataset.lang)));
 
@@ -885,12 +909,12 @@ function iniciar() {
   // player: abre ao clicar/tocar, fecha no X, fora ou com Esc
   document.addEventListener('click', (e) => {
     const card = e.target.closest('.vcard[data-video]');
-    if (card) abrirPlayer(card.dataset.video, card.dataset.titulo);
+    if (card) abrirPlayer(card.dataset.video, card.dataset.titulo, card.dataset.capa);
   });
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape' && !$('#player').hidden) fecharPlayer();
     if ((e.key === 'Enter' || e.key === ' ') && e.target.matches && e.target.matches('.vcard[data-video]')) {
-      e.preventDefault(); abrirPlayer(e.target.dataset.video, e.target.dataset.titulo);
+      e.preventDefault(); abrirPlayer(e.target.dataset.video, e.target.dataset.titulo, e.target.dataset.capa);
     }
   });
   $('#fechar').addEventListener('click', fecharPlayer);
@@ -1116,9 +1140,9 @@ const DADOS = {
     { titulo: { pt: "Campanha Grupo Boticário · Eudora", en: "Grupo Boticário campaign · Eudora" },
       nicho: { pt: "Beleza", en: "Beauty" }, formato: "ADS", video: "midia/destaques/1.mp4", capa: "midia/capas/destaque-1.jpg", res: "" },
     { titulo: { pt: "ASMR Dove no banho", en: "Dove shower ASMR" },
-      nicho: "Skincare", formato: { pt: "nativo", en: "native" }, video: "midia/destaques/2.mp4", capa: "", res: "" },
+      nicho: "Skincare", formato: { pt: "nativo", en: "native" }, video: "midia/destaques/2.mp4", capa: "midia/capas/destaque-2.jpg", res: "" },
     { titulo: { pt: "Review fone bluetooth", en: "Bluetooth earbuds review" },
-      nicho: "Tech", formato: "review", video: "midia/destaques/3.mp4", capa: "", res: "" }
+      nicho: "Tech", formato: "review", video: "midia/destaques/3.mp4", capa: "midia/capas/destaque-3.jpg", res: "" }
   ],
 
   // Uma aba por nicho. Cada nicho precisa de pelo menos 3 vídeos.
@@ -1130,22 +1154,22 @@ const DADOS = {
     { nome: { pt: "Beleza", en: "Beauty" }, videos: [
       { titulo: "Pantene Diamond Glow", formato: "review", video: "midia/nichos/beleza/2.mp4", capa: "midia/capas/beleza-2.jpg" },
       { titulo: { pt: "Campanha Grupo Boticário · Eudora", en: "Grupo Boticário campaign · Eudora" }, formato: "ADS", video: "midia/destaques/1.mp4", capa: "midia/capas/destaque-1.jpg" },
-      { titulo: { pt: "Óleo capilar Spoiler contra frizz", en: "Spoiler anti-frizz hair oil" }, formato: "review", video: "midia/nichos/beleza/1.mp4" },
-      { titulo: { pt: "ASMR Dove no banho", en: "Dove shower ASMR" }, formato: { pt: "nativo", en: "native" }, video: "midia/destaques/2.mp4" } ] },
+      { titulo: { pt: "Óleo capilar Spoiler contra frizz", en: "Spoiler anti-frizz hair oil" }, formato: "review", video: "midia/nichos/beleza/1.mp4", capa: "midia/capas/beleza-1.jpg" },
+      { titulo: { pt: "ASMR Dove no banho", en: "Dove shower ASMR" }, formato: { pt: "nativo", en: "native" }, video: "midia/destaques/2.mp4", capa: "midia/capas/destaque-2.jpg" } ] },
     { nome: "Skincare", videos: [] },
     { nome: { pt: "Maquiagem", en: "Makeup" }, videos: [] },
     { nome: { pt: "Cabelo", en: "Hair" }, videos: [] },
     { nome: { pt: "Moda", en: "Fashion" }, videos: [] },
     { nome: { pt: "Casa e decoração", en: "Home & decor" }, videos: [
-      { titulo: { pt: "Churrasco na air fryer", en: "BBQ in the air fryer" }, formato: "tutorial", video: "midia/nichos/casa-e-decoracao/1.mp4" },
-      { titulo: { pt: "Parafusadeira em casa", en: "Cordless drill at home" }, formato: { pt: "nativo", en: "native" }, video: "midia/nichos/casa-e-decoracao/2.mp4" },
+      { titulo: { pt: "Churrasco na air fryer", en: "BBQ in the air fryer" }, formato: "tutorial", video: "midia/nichos/casa-e-decoracao/1.mp4", capa: "midia/capas/casa-1.jpg" },
+      { titulo: { pt: "Parafusadeira em casa", en: "Cordless drill at home" }, formato: { pt: "nativo", en: "native" }, video: "midia/nichos/casa-e-decoracao/2.mp4", capa: "midia/capas/casa-2.jpg" },
       { titulo: { pt: "Luminária aurora boreal", en: "Aurora light projector" }, formato: "POV", video: "midia/nichos/casa-e-decoracao/3.mp4", capa: "midia/capas/casa-3.jpg" } ] },
     { nome: { pt: "Suplementos", en: "Supplements" }, videos: [] },
     { nome: "Tech", videos: [
-      { titulo: { pt: "Review fone bluetooth", en: "Bluetooth earbuds review" }, formato: "review", video: "midia/destaques/3.mp4" },
-      { titulo: { pt: "Mini tripé na prática", en: "Mini tripod in action" }, formato: "review", video: "midia/nichos/tech/2.mp4" },
-      { titulo: { pt: "Review softbox", en: "Softbox review" }, formato: "review", video: "midia/nichos/tech/3.mp4" },
-      { titulo: { pt: "Suporte peitoral pro celular", en: "Chest phone mount" }, formato: "review", video: "midia/nichos/tech/4.mp4" } ] }
+      { titulo: { pt: "Review fone bluetooth", en: "Bluetooth earbuds review" }, formato: "review", video: "midia/destaques/3.mp4", capa: "midia/capas/destaque-3.jpg" },
+      { titulo: { pt: "Mini tripé na prática", en: "Mini tripod in action" }, formato: "review", video: "midia/nichos/tech/2.mp4", capa: "midia/capas/tech-2.jpg" },
+      { titulo: { pt: "Review softbox", en: "Softbox review" }, formato: "review", video: "midia/nichos/tech/3.mp4", capa: "midia/capas/tech-3.jpg" },
+      { titulo: { pt: "Suporte peitoral pro celular", en: "Chest phone mount" }, formato: "review", video: "midia/nichos/tech/4.mp4", capa: "midia/capas/tech-4.jpg" } ] }
   ],
 
   // Depoimentos REAIS das marcas (nunca invente). texto: a frase, ou o caminho do print (ex.: "midia/print-dove.jpg").
