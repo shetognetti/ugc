@@ -701,8 +701,9 @@ function cardVideo(v, op) {
   let midia;
   if (toca) {
     const auto = op.auto ? ' autoplay' : '';
+    // com capa, sem #t=0.1: senão o navegador troca a capa pelo quadro do vídeo
     const poster = v.capa ? ' poster="' + esc(v.capa) + '"' : '';
-    midia = '<video src="' + esc(caminho) + '#t=0.1" preload="metadata" muted loop playsinline' + auto + poster + '></video>' +
+    midia = '<video src="' + esc(caminho) + (v.capa ? '' : '#t=0.1') + '" preload="metadata" muted loop playsinline' + auto + poster + '></video>' +
       '<span class="play-ico">' + ICONES.play + '</span>';
   } else if (caminho) {
     console.warn('Esse link não toca na tag video. Troque por um arquivo .mp4 na pasta midia:', caminho);
