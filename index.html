@@ -196,6 +196,12 @@ body.travado{overflow:hidden}
 .ngrid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
 .ngrid .vbox{border-width:4px}
 
+/* ---------- marcas com quem já trabalhei ---------- */
+.trabalhei{background:var(--creme2);border-top:2px solid var(--preto);padding:clamp(48px,6vw,80px) 0;text-align:center}
+.trabalhei .titulo{margin-bottom:28px}
+.trabalhei-lista{list-style:none;display:flex;flex-wrap:wrap;justify-content:center;gap:14px clamp(32px,6vw,84px)}
+.trabalhei-lista li{font-family:var(--f-nome);font-weight:900;text-transform:uppercase;font-size:clamp(38px,5.5vw,68px);line-height:1;color:var(--verm)}
+
 /* ---------- o que as marcas falam ---------- */
 .falam{background:var(--verm);color:#fff;padding:clamp(64px,7vw,104px) 0;overflow:hidden;border-top:2px solid var(--preto)}
 .titulo-branco{font-family:var(--f-tit);font-weight:700;font-size:clamp(30px,4vw,44px);line-height:1.1;color:#fff;margin-bottom:36px;display:flex;align-items:flex-start;gap:10px;max-width:calc(100% - 170px)}
@@ -339,7 +345,7 @@ body.travado{overflow:hidden}
       <a href="#sobre" data-t="m_sobre">Sobre mim</a>
       <a href="#destaques" data-t="m_dest">Vídeos</a>
       <a href="#nichos" data-t="m_nichos">Nichos</a>
-      <a href="#marcas" data-t="m_marcas">Marcas</a>
+      <a href="#trabalhei" data-t="m_marcas">Marcas</a>
       <a href="#contato" data-t="m_contato">Contato</a>
       <a href="#contato" class="btn btn-amarelo btn-p" data-t="m_bora">Bora trabalhar →</a>
     </nav>
@@ -447,6 +453,13 @@ body.travado{overflow:hidden}
 </section>
 
 <!-- 5. O QUE AS MARCAS FALAM -->
+<section id="trabalhei" class="trabalhei">
+  <div class="wrap">
+    <h2 class="titulo" data-t="t_trabalhei">Marcas com quem já trabalhei</h2>
+    <ul class="trabalhei-lista" id="trabalheiLista"></ul>
+  </div>
+</section>
+
 <section id="marcas" class="falam escura">
   <svg class="selo-feedback girar" id="seloFeedback" viewBox="0 0 200 200" role="img" aria-label="Feedback real">
     <defs><path id="cFeed" d="M100 100 m-70 0 a70 70 0 1 1 140 0 a70 70 0 1 1 -140 0"/></defs>
@@ -540,7 +553,7 @@ const TXT = {
     c_btn1: 'Ver meus vídeos →', c_btn2: 'Falar comigo →', ugc_de: 'UGC creator de ',
     a_aluno: 'UGC creator de beleza, cabelo e tech', s_aluno: 'UGC CREATOR ✸ BELEZA · CABELO · TECH ✸',
     k_sobre: 'SOBRE MIM', t_sobre1: 'Conteúdo com estratégia. Vídeo com', t_sobre2: 'alma.',
-    f_tit1: 'O que eu faço pela', f_tit2: 'sua marca', p_atendidas: 'Marcas divulgadas',
+    f_tit1: 'O que eu faço pela', f_tit2: 'sua marca', p_atendidas: 'Marcas divulgadas', t_trabalhei: 'Marcas com quem já trabalhei',
     k_dest: 'PORTFÓLIO EM VÍDEO', t_dest: 'Veja na prática', p_dest: 'Clique no vídeo para assistir com som.', b_dest: 'Quero um assim →',
     k_nichos: 'CONTEÚDO POR NICHOS', t_nichos1: 'Ache o vídeo do', t_nichos2: 'seu nicho', aviso: 'mínimo 3 vídeos: com menos, tire o nicho',
     chamado: 'bora trabalhar juntas?', t_cont1: 'Bora fazer um vídeo que', t_cont2: 'vende?', p_cont: 'Me conta do seu produto que eu te mando a ideia de roteiro e o orçamento.', explosao: 'bora!',
@@ -565,7 +578,7 @@ const TXT = {
     c_btn1: 'See my videos →', c_btn2: 'Talk to me →', ugc_de: 'UGC creator for ',
     a_aluno: 'UGC creator for beauty, hair and tech', s_aluno: 'UGC CREATOR ✸ BEAUTY · HAIR · TECH ✸',
     k_sobre: 'ABOUT ME', t_sobre1: 'Content with strategy. Videos with', t_sobre2: 'soul.',
-    f_tit1: 'What I do for', f_tit2: 'your brand', p_atendidas: 'Brands featured',
+    f_tit1: 'What I do for', f_tit2: 'your brand', p_atendidas: 'Brands featured', t_trabalhei: "Brands I've worked with",
     k_dest: 'VIDEO PORTFOLIO', t_dest: 'See it in action', p_dest: 'Click a video to watch it with sound.', b_dest: 'I want one like this →',
     k_nichos: 'CONTENT BY NICHE', t_nichos1: 'Find videos for', t_nichos2: 'your niche', aviso: 'minimum 3 videos: with fewer, remove the niche',
     chamado: "shall we work together?", t_cont1: "Let's make a video that", t_cont2: 'sells?', p_cont: "Tell me about your product and I'll send you a script idea and a quote.", explosao: 'deal!',
@@ -960,6 +973,9 @@ function montar() {
   $('#nichos').hidden = !D.nichos.some(temVideo);
   mostrarNicho(nichoAtual, false);
 
+  // marcas com quem já trabalhei
+  $('#trabalheiLista').innerHTML = D.marcasTrabalhei.map((m) => '<li>' + esc(m) + '</li>').join('');
+
   // o que as marcas falam
   $('#elogios').innerHTML = D.elogios.slice(0, 3).map((e) => {
     const texto = t(e.texto);
@@ -1051,8 +1067,8 @@ const DADOS = {
 
   // Os 3 números da capa (aparecem também na faixa preta).
   provas: [
-    { numero: "100+", texto: { pt: "vídeos gravados", en: "videos filmed" } },
-    { numero: "30+", texto: { pt: "marcas divulgadas", en: "brands featured" } },
+    { numero: "100+", texto: { pt: "vídeos de venda no TikTok Shop", en: "TikTok Shop sales videos" } },
+    { numero: "30+", texto: { pt: "marcas divulgadas como afiliada", en: "brands promoted as an affiliate" } },
     { numero: { pt: "3 dias", en: "3 days" }, texto: { pt: "prazo de entrega", en: "turnaround" } }
   ],
 
@@ -1139,7 +1155,10 @@ const DADOS = {
     { texto: "", marca: "", detalhe: "" }
   ],
 
-  // Marcas que você já atendeu. logo é opcional: caminho da imagem em midia/logos (ex.: "midia/logos/dove.png").
+  // Parte "Marcas com quem já trabalhei".
+  marcasTrabalhei: ["Dove", "Boticário", "Pantene"],
+
+  // Marcas divulgadas (faixa rolando e lista). logo é opcional: caminho da imagem em midia/logos (ex.: "midia/logos/dove.png").
   marcas: [
     { nome: "L'Oréal", logo: "" },
     { nome: "Dove", logo: "" },
