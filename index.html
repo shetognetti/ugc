@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sheila Tognetti · portfólio UGC</title>
-<meta name="description" content="Sheila Tognetti, UGC creator de beleza, skincare, moda, casa, suplementos e tech. Eu gravo com foco em conversão.">
+<meta name="description" content="Sheila Tognetti, UGC creator de beleza, cabelo e tech. Eu gravo com foco em conversão.">
 
 <!-- Prévia do link no WhatsApp. -->
 <meta property="og:title" content="Sheila Tognetti · UGC creator">
@@ -127,7 +127,7 @@ body.travado{overflow:hidden}
 
 .faixa-preta{background:var(--preto);color:var(--creme2);padding:clamp(52px,6vw,76px) 0}
 .faixa-preta h3{font-family:var(--f-tit);font-weight:700;font-size:clamp(26px,3vw,36px);line-height:1.15;margin-bottom:30px}
-.difs{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid rgba(252,250,247,.25)}
+.difs{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid rgba(252,250,247,.25)}
 .dif{padding:28px 28px 28px 0;border-right:1px solid rgba(252,250,247,.25)}
 .dif+.dif{padding-left:28px}
 .dif:last-child{border-right:0}
@@ -278,6 +278,12 @@ body.travado{overflow:hidden}
   .menu .btn{margin-top:14px}
 }
 @media (max-width:980px){ .ngrid{grid-template-columns:repeat(3,1fr)} }
+@media (min-width:861px) and (max-width:1100px){
+  .difs{grid-template-columns:repeat(2,1fr)}
+  .dif:nth-child(even){border-right:0}
+  .dif:nth-child(odd){padding-left:0}
+  .dif:nth-child(n+3){border-top:1px solid rgba(252,250,247,.25)}
+}
 @media (max-width:860px){
   .capa-grid,.sobre-grid,.dest-grid,.contato-grid{grid-template-columns:1fr}
   .capa-foto{justify-self:center;max-width:460px}
@@ -393,10 +399,10 @@ body.travado{overflow:hidden}
       <div class="faixa-lateral" aria-hidden="true"></div>
       <svg class="coroa" viewBox="0 0 100 74" aria-hidden="true"><path d="M10 58 L16 20 L34 42 L50 10 L66 42 L84 20 L90 58 Z" fill="none" stroke="#2B1F1A" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><path d="M6 67 C36 62 66 69 94 63" stroke="#2B1F1A" stroke-width="4" fill="none" stroke-linecap="round"/><circle cx="16" cy="15" r="4.5" fill="#C99FA5" stroke="#2B1F1A" stroke-width="2"/><circle cx="50" cy="5" r="4.5" fill="#A84B2A" stroke="#2B1F1A" stroke-width="2"/><circle cx="84" cy="15" r="4.5" fill="#C99FA5" stroke="#2B1F1A" stroke-width="2"/></svg>
       <div class="moldura-sobre" id="sobreFoto"></div>
-      <svg class="circulo-amarelo" viewBox="0 0 200 200" role="img" data-t-aria="a_aluno" aria-label="UGC creator de beleza, moda e tech">
+      <svg class="circulo-amarelo" viewBox="0 0 200 200" role="img" data-t-aria="a_aluno" aria-label="UGC creator de beleza, cabelo e tech">
         <defs><path id="cAluno" d="M100 100 m-70 0 a70 70 0 1 1 140 0 a70 70 0 1 1 -140 0"/></defs>
         <circle cx="100" cy="100" r="96" fill="#C99FA5" stroke="#2B1F1A" stroke-width="3"/>
-        <text fill="#2B1F1A" font-family="Inter, Arial, sans-serif" font-weight="800" font-size="15"><textPath href="#cAluno" textLength="434" lengthAdjust="spacing" data-t="s_aluno">UGC CREATOR ✸ BELEZA · MODA · TECH ✸</textPath></text>
+        <text fill="#2B1F1A" font-family="Inter, Arial, sans-serif" font-weight="800" font-size="15"><textPath href="#cAluno" textLength="434" lengthAdjust="spacing" data-t="s_aluno">UGC CREATOR ✸ BELEZA · CABELO · TECH ✸</textPath></text>
         <text x="100" y="100" text-anchor="middle" dominant-baseline="middle" fill="#2B1F1A" font-family="Caveat, cursive" font-weight="700" font-size="40">UGC!</text>
       </svg>
     </div>
@@ -502,7 +508,7 @@ body.travado{overflow:hidden}
 <footer class="rodape">
   <div class="wrap">
     <span class="rod-nome"><span id="rodNome"></span> <span class="estrela" aria-hidden="true">✸</span></span>
-    <p data-t="rodape">UGC creator · beleza, moda e tech</p>
+    <p data-t="rodape">UGC creator · beleza, cabelo e tech</p>
     <a href="#capa" class="voltar-inicio" data-t="inicio">Voltar ao início ↑</a>
   </div>
 </footer>
@@ -533,10 +539,10 @@ let idioma = 'pt';
 // Textos fixos da página nos dois idiomas. Os seus textos pessoais ficam no DADOS.
 const TXT = {
   pt: {
-    titulo_pag: 'portfólio UGC', descricao: 'UGC creator de beleza, skincare, moda, casa, suplementos e tech. Eu gravo com foco em conversão.',
+    titulo_pag: 'portfólio UGC', descricao: 'UGC creator de beleza, cabelo e tech. Eu gravo com foco em conversão.',
     a_secoes: 'Seções', a_menu: 'Abrir menu', m_sobre: 'Sobre mim', m_dest: 'Vídeos', m_nichos: 'Nichos', m_marcas: 'Marcas', t_falam: 'O que as marcas falam', m_contato: 'Contato', m_bora: 'Bora trabalhar →',
     c_btn1: 'Ver meus vídeos →', c_btn2: 'Falar comigo →', ugc_de: 'UGC creator de ',
-    a_aluno: 'UGC creator de beleza, moda e tech', s_aluno: 'UGC CREATOR ✸ BELEZA · MODA · TECH ✸',
+    a_aluno: 'UGC creator de beleza, cabelo e tech', s_aluno: 'UGC CREATOR ✸ BELEZA · CABELO · TECH ✸',
     k_sobre: 'SOBRE MIM', t_sobre1: 'Conteúdo com estratégia. Vídeo com', t_sobre2: 'alma.',
     f_tit1: 'O que eu faço pela', f_tit2: 'sua marca', p_atendidas: 'Marcas divulgadas',
     k_dest: 'PORTFÓLIO EM VÍDEO', t_dest: 'Veja na prática', p_dest: 'Clique no vídeo para assistir com som.', b_dest: 'Quero um assim →',
@@ -545,7 +551,7 @@ const TXT = {
     f_nome: 'Seu nome', f_empresa: 'Empresa', f_produto: 'Produto', f_prazo: 'Prazo', ph_produto: 'Ex.: sérum facial', ph_prazo: 'Ex.: até dia 20',
     f_enviar: 'Pedir orçamento →', f_enviando: 'Enviando…', f_ok: 'Recebi! Te chamo em breve.', f_erro1: 'Ops, não foi.', f_erro2: 'Me chama direto por aqui:',
     inicio: 'Voltar ao início ↑', a_inicio: 'Voltar ao início',
-    t_duvidas: 'Dúvidas rápidas', rodape: 'UGC creator · beleza, moda e tech', a_video: 'Vídeo', a_fechar: 'Fechar vídeo',
+    t_duvidas: 'Dúvidas rápidas', rodape: 'UGC creator · beleza, cabelo e tech', a_video: 'Vídeo', a_fechar: 'Fechar vídeo',
     btn_wa: 'Chamar no WhatsApp →', btn_email: 'Mandar e-mail →', a_wa: 'Falar no WhatsApp', a_email: 'Mandar e-mail',
     msg: 'Oi, {nome}! Vi seu portfólio e quero conversar sobre vídeos pra minha marca.', assunto: 'Vídeos UGC pra minha marca',
     assistir: 'Assistir: ', video: 'vídeo', foto_de: 'Foto de ', trabalhando: ' trabalhando', print_de: 'Print do depoimento de ',
@@ -558,10 +564,10 @@ const TXT = {
     ch_titulo: 'título curto', ch_formato: 'formato', ch_nicho: 'nicho', ch_marca: 'nome da marca', ch_contexto: 'contexto: o que você gravou pra ela'
   },
   en: {
-    titulo_pag: 'UGC portfolio', descricao: 'UGC creator for beauty, skincare, fashion, home, supplements and tech. I film with a focus on conversion.',
+    titulo_pag: 'UGC portfolio', descricao: 'UGC creator for beauty, hair and tech. I film with a focus on conversion.',
     a_secoes: 'Sections', a_menu: 'Open menu', m_sobre: 'About me', m_dest: 'Videos', m_nichos: 'Niches', m_marcas: 'Brands', t_falam: 'What brands say', m_contato: 'Contact', m_bora: "Let's work →",
     c_btn1: 'See my videos →', c_btn2: 'Talk to me →', ugc_de: 'UGC creator for ',
-    a_aluno: 'UGC creator for beauty, fashion and tech', s_aluno: 'UGC CREATOR ✸ BEAUTY · FASHION · TECH ✸',
+    a_aluno: 'UGC creator for beauty, hair and tech', s_aluno: 'UGC CREATOR ✸ BEAUTY · HAIR · TECH ✸',
     k_sobre: 'ABOUT ME', t_sobre1: 'Content with strategy. Videos with', t_sobre2: 'soul.',
     f_tit1: 'What I do for', f_tit2: 'your brand', p_atendidas: 'Brands featured',
     k_dest: 'VIDEO PORTFOLIO', t_dest: 'See it in action', p_dest: 'Click a video to watch it with sound.', b_dest: 'I want one like this →',
@@ -570,7 +576,7 @@ const TXT = {
     f_nome: 'Your name', f_empresa: 'Company', f_produto: 'Product', f_prazo: 'Deadline', ph_produto: 'E.g.: face serum', ph_prazo: 'E.g.: by the 20th',
     f_enviar: 'Get a quote →', f_enviando: 'Sending…', f_ok: "Got it! I'll get back to you soon.", f_erro1: "Oops, it didn't go through.", f_erro2: 'Message me directly here:',
     inicio: 'Back to top ↑', a_inicio: 'Back to top',
-    t_duvidas: 'Quick questions', rodape: 'UGC creator · beauty, fashion and tech · native Brazilian Portuguese', a_video: 'Video', a_fechar: 'Close video',
+    t_duvidas: 'Quick questions', rodape: 'UGC creator · beauty, hair and tech · native Brazilian Portuguese', a_video: 'Video', a_fechar: 'Close video',
     btn_wa: 'Message me on WhatsApp →', btn_email: 'Send an e-mail →', a_wa: 'Message on WhatsApp', a_email: 'Send an e-mail',
     msg: "Hi, {nome}! I saw your portfolio and I'd like to talk about videos for my brand.", assunto: 'UGC videos for my brand',
     assistir: 'Watch: ', video: 'video', foto_de: 'Photo of ', trabalhando: ' at work', print_de: 'Screenshot of the testimonial from ',
@@ -627,6 +633,7 @@ const ICONES = {
   play: '<svg viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z" fill="currentColor"/></svg>',
   alvo: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/></svg>',
   roteiro: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 12h7M9 16h7"/><path d="M9 8h2"/></svg>',
+  tech: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2.5" width="10" height="19" rx="2.2"/><path d="M11 18.5h2"/></svg>',
   edicao: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M10 9.5l4.5 2.5-4.5 2.5z" fill="currentColor"/></svg>',
   whatsapp: '<svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z" fill="#fff"/><path d="M8.6 7.3c.2-.4.5-.4.8-.4h.6c.2 0 .4 0 .6.5l.8 1.9c.1.2.1.4 0 .6l-.5.7c-.1.2-.2.3 0 .6.4.7 1 1.4 1.6 1.9.7.6 1.4.9 1.8 1.1.2.1.4.1.5-.1l.8-.9c.2-.2.3-.2.6-.1l1.8.9c.3.1.4.2.4.4 0 .3 0 1-.4 1.6-.4.6-1.4 1.1-2 1.1-.6 0-1.3.2-4-1.1-2.6-1.3-4.3-4-4.4-4.2-.1-.2-1-1.4-1-2.7 0-1.3.6-1.9.9-2.2z" fill="#25D366"/></svg>',
   email: '<svg viewBox="0 0 24 24" fill="none" stroke="#2B1F1A" stroke-width="2" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>'
@@ -919,7 +926,7 @@ function montar() {
     ? '<p>' + esc(t(p)) + '</p>'
     : lacuna(tr('d_rotina'), 'texto')).join('');
   $('#assinatura').textContent = palavras[0];
-  $('#difs').innerHTML = D.diferenciais.map((d) => '<div class="dif">' + (ICONES[d.icone] || ICONES.alvo) + '<h4>' + esc(t(d.titulo)) + '</h4><p>' + esc(t(d.texto)) + '</p></div>').join('');
+  $('#difs').innerHTML = D.diferenciais.map((d) => '<div class="dif">' + (ICONES[d.icone] || ICONES.alvo) + '<h4>' + esc(t(d.titulo)) + '</h4>' + (t(d.texto) ? '<p>' + esc(t(d.texto)) + '</p>' : '') + '</div>').join('');
   $('#numeros').innerHTML = provasHtml;
 
   // faixa de marcas rolando
@@ -1059,8 +1066,8 @@ const DADOS = {
   // Texto do Sobre mim, em primeira pessoa. Cada item é um parágrafo. "" vira lacuna com dica.
   sobreTexto: [
     {
-      pt: "Sou a Sheila Tognetti, UGC creator em Ribeirão Pires (SP). Crio vídeos de beleza, skincare, maquiagem, cabelo, moda, casa e decoração, suplementos e tech, sempre gravando com foco em conversão.",
-      en: "I'm Sheila Tognetti, a UGC creator based in Ribeirão Pires, Brazil. I make videos for beauty, skincare, makeup, hair, fashion, home & decor, supplements and tech, always filming with a focus on conversion."
+      pt: "Sou a Sheila Tognetti, UGC creator em Ribeirão Pires (SP). Crio vídeos de beleza, cabelo e tech, sempre gravando com foco em conversão.",
+      en: "I'm Sheila Tognetti, a UGC creator based in Ribeirão Pires, Brazil. I make videos for beauty, hair and tech, always filming with a focus on conversion."
     },
     {
       pt: "Estudei pedagogia e trabalhei dois anos como auxiliar de sala na rede pública. Por isso sei explicar de um jeito simples, que prende a atenção. Tenho estrutura própria de gravação e entrego o vídeo pronto: roteiro, gravação e edição.",
@@ -1068,7 +1075,7 @@ const DADOS = {
     }
   ],
 
-  // Os 3 diferenciais da faixa preta. icone: "alvo", "roteiro" ou "edicao".
+  // Os diferenciais da faixa preta. Com texto "" aparece só o título. icone: "alvo", "roteiro", "edicao" ou "tech".
   diferenciais: [
     { icone: "alvo",
       titulo: { pt: "Estudo a dor do cliente", en: "I study your customer's pain points" },
@@ -1078,7 +1085,10 @@ const DADOS = {
       texto: { pt: "Eu escrevo o roteiro e a marca aprova antes de eu gravar. Sem surpresa.", en: "I write the script and the brand approves it before I film. No surprises." } },
     { icone: "edicao",
       titulo: { pt: "Edição pronta pra anúncio", en: "Ad-ready editing" },
-      texto: { pt: "Gancho forte nos primeiros segundos e som tratado, pronto pra subir no ADS.", en: "A strong hook in the first seconds and clean audio, ready to run as an ad." } }
+      texto: { pt: "Gancho forte nos primeiros segundos e som tratado, pronto pra subir no ADS.", en: "A strong hook in the first seconds and clean audio, ready to run as an ad." } },
+    { icone: "tech",
+      titulo: "Tech Canvas",
+      texto: "" }
   ],
 
   // Seus 3 MELHORES vídeos (não os mais recentes). O primeiro é o mais forte e aparece maior.
