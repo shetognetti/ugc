@@ -230,6 +230,7 @@ body.travado{overflow:hidden}
 .chamado{font-size:32px;display:inline-block;transform:rotate(-2deg);margin-bottom:6px}
 .contato .titulo{margin-bottom:16px}
 .contato .texto{color:var(--preto);margin-bottom:26px}
+.email-txt{margin-top:14px;font-weight:600;overflow-wrap:anywhere;user-select:all}
 .form-lado{position:relative}
 .explosao{position:absolute;right:-30px;top:-70px;width:150px;z-index:2;pointer-events:none}
 .sem-form .explosao{position:relative;right:auto;top:auto;width:min(320px,80%);margin:0 auto}
@@ -487,8 +488,10 @@ body.travado{overflow:hidden}
         <p class="texto" data-t="p_cont">Me conta do seu produto que eu te mando a ideia de roteiro e o orçamento.</p>
         <div class="botoes">
           <a id="btnContato" class="btn btn-preto" target="_blank" rel="noopener">Chamar no WhatsApp →</a>
+          <a id="btnEmail" class="btn">Mandar e-mail →</a>
           <a id="btnInsta" class="btn" target="_blank" rel="noopener">Instagram →</a>
         </div>
+        <p class="email-txt" id="emailTxt"></p>
       </div>
       <div class="form-lado">
         <svg class="explosao" viewBox="0 0 200 200" aria-hidden="true"><polygon id="explosaoPts" fill="#A84B2A" stroke="#2B1F1A" stroke-width="3" stroke-linejoin="round"/><text x="100" y="104" text-anchor="middle" dominant-baseline="middle" fill="#FCFAF7" font-family="Caveat, cursive" font-weight="700" font-size="44" transform="rotate(-10 100 100)" data-t="explosao">bora!</text></svg>
@@ -674,10 +677,11 @@ function contato() {
     const numero = n.length <= 11 ? '55' + n : n;
     return { tipo: 'wa', url: 'https://wa.me/' + numero + '?text=' + encodeURIComponent(mensagemPronta()) };
   }
-  if (DADOS.email) {
-    return { tipo: 'email', url: 'mailto:' + DADOS.email + '?subject=' + encodeURIComponent(tr('assunto')) + '&body=' + encodeURIComponent(mensagemPronta()) };
-  }
+  if (DADOS.email) return { tipo: 'email', url: linkEmail() };
   return { tipo: 'nada', url: '#contato' };
+}
+function linkEmail() {
+  return 'mailto:' + DADOS.email + '?subject=' + encodeURIComponent(tr('assunto')) + '&body=' + encodeURIComponent(mensagemPronta());
 }
 
 /* ---------- fotos ---------- */
@@ -1026,6 +1030,13 @@ function montar() {
   btnC.href = ct.url;
   btnC.textContent = ct.tipo === 'email' ? tr('btn_email') : tr('btn_wa');
   if (ct.tipo === 'email') btnC.removeAttribute('target');
+  // e-mail ao lado do WhatsApp (sem WhatsApp, o botão principal já é o e-mail)
+  const btnM = $('#btnEmail');
+  btnM.hidden = !D.email || ct.tipo === 'email';
+  btnM.textContent = tr('btn_email');
+  if (D.email) btnM.href = linkEmail();
+  $('#emailTxt').hidden = !D.email;
+  $('#emailTxt').textContent = D.email;
   const btnE = $('#btnErro');
   btnE.href = ct.url;
   btnE.textContent = ct.tipo === 'email' ? tr('btn_email') : tr('btn_wa');
@@ -1068,7 +1079,7 @@ const DADOS = {
   // WhatsApp com DDD, só números. Se ficar vazio, o botão de contato vira e-mail.
   whatsapp: "11945538475",
 
-  // E-mail de contato (usado se não tiver WhatsApp).
+  // E-mail de contato (aparece ao lado do WhatsApp). Vazio = some.
   email: "tognetti.ugc@gmail.com",
 
   // Link do site depois de publicar (ex.: "https://sheilatognetti.vercel.app").
