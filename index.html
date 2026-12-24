@@ -110,10 +110,9 @@ body.travado{overflow:hidden}
 
 /* ---------- letreiro ---------- */
 .faixa-marcas{background:var(--creme);border-top:2px solid var(--preto);overflow:hidden;padding:14px 0}
-.trilho{display:flex;width:max-content;animation:rolar 60s linear infinite}
+.trilho{display:flex;width:max-content;animation:rolar 76s linear infinite}
 .mq-grupo{display:flex;align-items:center;gap:30px;padding-right:30px}
 .mq-item{font-family:var(--f-nome);font-weight:900;font-size:24px;text-transform:uppercase;white-space:nowrap;letter-spacing:.03em;color:var(--cinza);line-height:1}
-.mq-frase{color:var(--verm)}
 .mq-item.puro{text-transform:none}
 .mq-sep{color:var(--verm);font-size:18px}
 @keyframes rolar{to{transform:translateX(-50%)}}
@@ -410,7 +409,7 @@ body.travado{overflow:hidden}
   </div>
 </section>
 
-<!-- letreiro: só marcas que contrataram, rolando devagar -->
+<!-- letreiro: marcas e plataformas, rolando devagar -->
 <div class="faixa-marcas" id="letreiro"><div class="trilho" id="trilho"></div></div>
 
 <!-- 2. SOBRE MIM -->
@@ -983,8 +982,7 @@ function montar() {
   const L = D.letreiro || { marcas: [] };
   $('#letreiro').hidden = !L.marcas.length;
   const sep = '<span class="mq-sep" aria-hidden="true">✸</span>';
-  const grupo = '<span class="mq-item mq-frase">' + esc(t(L.frase)) + '</span>' + sep +
-    L.marcas.map((m) => '<span class="mq-item' + (m === 'O.U.i' ? ' puro' : '') + '">' + esc(m) + '</span>' + sep).join('');
+  const grupo = L.marcas.map((m) => '<span class="mq-item' + (m === 'O.U.i' ? ' puro' : '') + '">' + esc(m) + '</span>' + sep).join('');
   $('#trilho').innerHTML = [0, 1, 2, 3].map((i) => '<div class="mq-grupo"' + (i ? ' aria-hidden="true"' : '') + '>' + grupo + '</div>').join('');
 
   // sobre
@@ -1217,16 +1215,15 @@ const DADOS = {
     { texto: "", marca: "", detalhe: "" }
   ],
 
-  // Letreiro logo abaixo do topo: só marcas que contrataram. marcas vazio ([]) = some.
+  // Letreiro logo abaixo do topo: marcas e plataformas. marcas vazio ([]) = some.
   letreiro: {
-    frase: { pt: "Já gravei para", en: "I've filmed for" },
-    marcas: ["Dove", "O Boticário", "Eudora", "Quem Disse, Berenice?", "O.U.i", "Pantene"]
+    marcas: ["Dove", "O Boticário", "Eudora", "Quem Disse, Berenice?", "O.U.i", "Pantene", "TIM House", "Creator Ads", "TikTok Shop"]
   },
 
   // Parte "Marcas que já me contrataram como UGC". sub: linha menor embaixo do nome (opcional).
   marcasTrabalhei: [
     { nome: "Dove" },
-    { nome: "Grupo Boticário", sub: { pt: "O Boticário, Eudora, Quem Disse, Berenice? e O.U.i", en: "O Boticário, Eudora, Quem Disse, Berenice? and O.U.i" } },
+    { nome: "Grupo Boticário" },
     { nome: "Pantene" }
   ],
 
