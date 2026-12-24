@@ -109,7 +109,7 @@ body.travado{overflow:hidden}
 .risco{position:absolute;z-index:2;width:46%;bottom:2%;right:-2%}
 
 /* ---------- sobre ---------- */
-.sobre{background:var(--creme2);border-top:2px solid var(--preto);padding-top:clamp(64px,7vw,104px)}
+.sobre{overflow:hidden;background:var(--creme2);border-top:2px solid var(--preto);padding-top:clamp(64px,7vw,104px)}
 .sobre-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(36px,6vw,80px);align-items:center;padding-bottom:clamp(64px,7vw,104px)}
 .sobre-foto{position:relative;padding-left:30px;max-width:440px;width:100%}
 .faixa-lateral{position:absolute;left:0;top:12%;bottom:-5%;width:56px;background:var(--verm)}
@@ -135,18 +135,8 @@ body.travado{overflow:hidden}
 .dif h4{font-family:var(--f-tit);font-size:21px;font-weight:600;margin-bottom:8px;line-height:1.2}
 .dif p{font-size:15px;color:rgba(252,250,247,.82)}
 .tambem-faco{font-family:var(--f-tit);font-size:clamp(20px,2vw,24px);font-weight:600;line-height:1.3;text-align:center;padding:26px var(--pad)}
-.numeros{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:16px;border-top:1px solid rgba(252,250,247,.25);padding-top:28px}
-.numeros strong{font-family:var(--f-nome);font-weight:900;font-size:clamp(40px,5vw,60px);color:var(--amarelo);line-height:1;display:block}
-.numeros span{display:block;font-size:13px;text-transform:uppercase;letter-spacing:.08em;font-weight:700;margin-top:6px}
 
 /* ---------- faixa de marcas rolando ---------- */
-.faixa-marcas{background:var(--creme);border-bottom:2px solid var(--preto);overflow:hidden;padding:14px 0}
-.trilho{display:flex;width:max-content;animation:rolar 50s linear infinite}
-.mq-grupo{display:flex;align-items:center;gap:30px;padding-right:30px}
-.mq-item{font-family:var(--f-nome);font-weight:900;font-size:24px;text-transform:uppercase;white-space:nowrap;letter-spacing:.03em;color:var(--cinza);line-height:1}
-.mq-item img{height:30px;width:auto;filter:grayscale(1)}
-.mq-sep{color:var(--verm);font-size:18px}
-@keyframes rolar{to{transform:translateX(-50%)}}
 
 /* ---------- vídeos (cards) ---------- */
 .vcard[role=button]{cursor:pointer}
@@ -196,11 +186,20 @@ body.travado{overflow:hidden}
 .ngrid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
 .ngrid .vbox{border-width:4px}
 
-/* ---------- marcas com quem já trabalhei ---------- */
+/* ---------- também já gravei (menor) ---------- */
+.casa{background:var(--creme2);padding:0 0 clamp(48px,6vw,80px)}
+.casa h3{font-family:var(--f-tit);font-weight:700;font-size:clamp(20px,2.2vw,26px);line-height:1.2;margin-bottom:18px}
+.casa .ngrid{grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(10px,2vw,16px);max-width:560px}
+.casa .ngrid .vt{font-size:clamp(10px,2.8vw,12px);letter-spacing:.02em}
+.casa .vt b{display:none}
+.casa .play-ico{width:42px;height:42px}
+
+/* ---------- marcas que já contrataram ---------- */
 .trabalhei{background:var(--creme2);border-top:2px solid var(--preto);padding:clamp(48px,6vw,80px) 0;text-align:center}
 .trabalhei .titulo{margin-bottom:28px}
 .trabalhei-lista{list-style:none;display:flex;flex-wrap:wrap;justify-content:center;gap:14px clamp(32px,6vw,84px)}
 .trabalhei-lista li{font-family:var(--f-nome);font-weight:900;text-transform:uppercase;font-size:clamp(38px,5.5vw,68px);line-height:1;color:var(--verm)}
+.trabalhei-lista small{display:block;font-family:var(--f-txt);font-weight:600;text-transform:none;font-size:15px;line-height:1.4;color:var(--cinza);margin:10px auto 0;max-width:32ch}
 
 /* ---------- o que as marcas falam ---------- */
 .falam{background:var(--verm);color:#fff;padding:clamp(64px,7vw,104px) 0;overflow:hidden;border-top:2px solid var(--preto)}
@@ -274,6 +273,14 @@ body.travado{overflow:hidden}
 /* some quando passaria por cima de foto ou vídeo */
 .wa-fixo{transition:opacity .2s,visibility .2s}
 .wa-fixo.recuado,.topo-fixo.recuado{opacity:0;visibility:hidden}
+.wa-fixo span{display:none}
+/* celular e tablet: barra no pé da tela, pra não cobrir texto */
+@media (max-width:860px){
+  body{padding-bottom:calc(54px + env(safe-area-inset-bottom))}
+  .wa-fixo{left:0;right:0;bottom:0;width:auto;height:auto;min-height:54px;border-radius:0;border-width:2px 0 0;box-shadow:none;display:flex;align-items:center;justify-content:center;gap:10px;padding-bottom:env(safe-area-inset-bottom);color:var(--preto);font-weight:800;font-size:14px;letter-spacing:.06em;text-transform:uppercase;text-decoration:none}
+  .wa-fixo span{display:inline}
+  .topo-fixo{display:none}
+}
 
 /* ---------- player grande ---------- */
 .player{position:fixed;inset:0;z-index:100;background:rgba(43,31,26,.9);display:flex;align-items:center;justify-content:center;padding:20px}
@@ -317,8 +324,6 @@ body.travado{overflow:hidden}
   .capa-foto{padding:8% 7%}
   .circulo-amarelo{right:-6px;bottom:-56px;width:170px}
   .sobre-foto{margin-bottom:40px}
-  .numeros strong{font-size:34px}
-  .numeros span{font-size:12px}
   .dvideos{grid-template-columns:repeat(2,1fr);gap:16px 12px;align-items:start}
   .dvideos .vcard.grande{grid-column:1/-1}
   .aba{padding:10px 14px;font-size:12px}
@@ -333,9 +338,6 @@ body.travado{overflow:hidden}
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *,*::before,*::after{animation:none!important;transition:none!important}
-  .trilho{width:auto;flex-wrap:wrap;justify-content:center}
-  .trilho .mq-grupo+.mq-grupo{display:none}
-  .mq-grupo{flex-wrap:wrap;justify-content:center;padding:0 16px}
 }
 </style>
 </head>
@@ -346,8 +348,7 @@ body.travado{overflow:hidden}
     <a href="#capa" class="marca-nome"><span id="menuNome"></span><span class="estrela" aria-hidden="true">✸</span></a>
     <nav id="menu" class="menu" data-t-aria="a_secoes" aria-label="Seções">
       <a href="#sobre" data-t="m_sobre">Sobre mim</a>
-      <a href="#destaques" data-t="m_dest">Vídeos</a>
-      <a href="#nichos" data-t="m_nichos">Nichos</a>
+      <a href="#nichos" data-t="m_dest">Vídeos</a>
       <a href="#trabalhei" data-t="m_marcas">Marcas</a>
       <a href="#contato" data-t="m_contato">Contato</a>
       <a href="#contato" class="btn btn-amarelo btn-p" data-t="m_bora">Bora trabalhar →</a>
@@ -376,7 +377,7 @@ body.travado{overflow:hidden}
       <p class="frase" id="capaFrase"></p>
       <ul class="provas" id="capaProvas"></ul>
       <div class="botoes">
-        <a href="#destaques" class="btn btn-amarelo" data-t="c_btn1">Ver meus vídeos →</a>
+        <a href="#nichos" class="btn btn-amarelo" data-t="c_btn1">Ver meus vídeos →</a>
         <a href="#contato" class="btn btn-preto" data-t="c_btn2">Falar comigo →</a>
       </div>
     </div>
@@ -422,17 +423,13 @@ body.travado{overflow:hidden}
     <div class="wrap">
       <h3><span data-t="f_tit1">O que eu faço pela</span> <span class="mao amarelo-t" data-t="f_tit2">sua marca</span></h3>
       <div class="difs" id="difs"></div>
-      <ul class="numeros" id="numeros"></ul>
     </div>
   </div>
   <p class="tambem-faco" id="tambemFaco"></p>
 </section>
 
-<!-- faixa com as marcas atendidas, rolando devagar -->
-<div class="faixa-marcas" data-t-aria="p_atendidas" aria-label="Marcas divulgadas"><div class="trilho" id="trilho"></div></div>
-
 <!-- 3. DESTAQUES -->
-<section id="destaques" class="destaques">
+<section id="destaques" class="destaques" hidden>
   <div class="wrap dest-grid">
     <div class="dest-txt">
       <p class="kicker" data-t="k_dest">PORTFÓLIO EM VÍDEO</p>
@@ -455,10 +452,18 @@ body.travado{overflow:hidden}
   </div>
 </section>
 
+<!-- vídeos de fora dos nichos principais -->
+<section id="casa" class="casa" hidden>
+  <div class="wrap">
+    <h3 id="casaTit"></h3>
+    <div class="ngrid" id="casaGrid"></div>
+  </div>
+</section>
+
 <!-- 5. O QUE AS MARCAS FALAM -->
 <section id="trabalhei" class="trabalhei">
   <div class="wrap">
-    <h2 class="titulo" data-t="t_trabalhei">Marcas com quem já trabalhei</h2>
+    <h2 class="titulo" data-t="t_trabalhei">Marcas que já me contrataram como UGC</h2>
     <ul class="trabalhei-lista" id="trabalheiLista"></ul>
   </div>
 </section>
@@ -473,7 +478,7 @@ body.travado{overflow:hidden}
   <div class="wrap">
     <h2 class="titulo-branco" id="tituloFalam"><span class="aspas" aria-hidden="true">“</span><span data-t="t_falam">O que as marcas falam</span></h2>
     <div class="elogios" id="elogios"></div>
-    <p class="atendidas-tit" data-t="p_atendidas">Marcas divulgadas</p>
+    <p class="atendidas-tit" data-t="p_atendidas">Marcas que já divulguei como afiliada no TikTok Shop</p>
     <ul class="atendidas" id="atendidas"></ul>
   </div>
 </section>
@@ -485,7 +490,7 @@ body.travado{overflow:hidden}
       <div>
         <p class="mao chamado" data-t="chamado">bora trabalhar juntas?</p>
         <h2 class="titulo"><span data-t="t_cont1">Bora fazer um vídeo que</span> <span class="sub"><span data-t="t_cont2">vende?</span><svg viewBox="0 0 200 16" preserveAspectRatio="none" aria-hidden="true"><path d="M3 10 C40 3 80 14 120 7 S175 4 197 9" fill="none" stroke="#2B1F1A" stroke-width="3.5" stroke-linecap="round" vector-effect="non-scaling-stroke"/><path d="M12 15 C60 10 120 16 190 12" fill="none" stroke="#2B1F1A" stroke-width="2" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg></span></h2>
-        <p class="texto" data-t="p_cont">Me conta do seu produto que eu te mando a ideia de roteiro e o orçamento.</p>
+        <p class="texto" data-t="p_cont">Pacotes de vídeo UGC a partir de R$ 250. Me conta do seu produto que eu te mando a ideia de roteiro e o orçamento completo para a sua campanha.</p>
         <div class="botoes">
           <a id="btnContato" class="btn btn-preto" target="_blank" rel="noopener">Chamar no WhatsApp →</a>
           <a id="btnEmail" class="btn">Mandar e-mail →</a>
@@ -558,10 +563,10 @@ const TXT = {
     c_btn1: 'Ver meus vídeos →', c_btn2: 'Falar comigo →', ugc_de: 'UGC creator de ',
     a_aluno: 'UGC creator de beleza, cabelo e tech', s_aluno: 'UGC CREATOR ✸ BELEZA · CABELO · TECH ✸',
     k_sobre: 'SOBRE MIM', t_sobre1: 'Conteúdo com estratégia. Vídeo com', t_sobre2: 'alma.',
-    f_tit1: 'O que eu faço pela', f_tit2: 'sua marca', p_atendidas: 'Marcas divulgadas', t_trabalhei: 'Marcas com quem já trabalhei',
+    f_tit1: 'O que eu faço pela', f_tit2: 'sua marca', p_atendidas: 'Marcas que já divulguei como afiliada no TikTok Shop', t_trabalhei: 'Marcas que já me contrataram como UGC',
     k_dest: 'PORTFÓLIO EM VÍDEO', t_dest: 'Veja na prática', p_dest: 'Clique no vídeo para assistir com som.', b_dest: 'Quero um assim →',
     k_nichos: 'CONTEÚDO POR NICHOS', t_nichos1: 'Ache o vídeo do', t_nichos2: 'seu nicho', aviso: 'mínimo 3 vídeos: com menos, tire o nicho',
-    chamado: 'bora trabalhar juntas?', t_cont1: 'Bora fazer um vídeo que', t_cont2: 'vende?', p_cont: 'Me conta do seu produto que eu te mando a ideia de roteiro e o orçamento.', explosao: 'bora!',
+    chamado: 'bora trabalhar juntas?', t_cont1: 'Bora fazer um vídeo que', t_cont2: 'vende?', p_cont: 'Pacotes de vídeo UGC a partir de R$ 250. Me conta do seu produto que eu te mando a ideia de roteiro e o orçamento completo para a sua campanha.', explosao: 'bora!',
     f_nome: 'Seu nome', f_empresa: 'Empresa', f_produto: 'Produto', f_prazo: 'Prazo', ph_produto: 'Ex.: sérum facial', ph_prazo: 'Ex.: até dia 20',
     f_enviar: 'Pedir orçamento →', f_enviando: 'Enviando…', f_ok: 'Recebi! Te chamo em breve.', f_erro1: 'Ops, não foi.', f_erro2: 'Me chama direto por aqui:',
     inicio: 'Voltar ao início ↑', a_inicio: 'Voltar ao início',
@@ -583,10 +588,10 @@ const TXT = {
     c_btn1: 'See my videos →', c_btn2: 'Talk to me →', ugc_de: 'UGC creator for ',
     a_aluno: 'UGC creator for beauty, hair and tech', s_aluno: 'UGC CREATOR ✸ BEAUTY · HAIR · TECH ✸',
     k_sobre: 'ABOUT ME', t_sobre1: 'Content with strategy. Videos with', t_sobre2: 'soul.',
-    f_tit1: 'What I do for', f_tit2: 'your brand', p_atendidas: 'Brands featured', t_trabalhei: "Brands I've worked with",
+    f_tit1: 'What I do for', f_tit2: 'your brand', p_atendidas: "Brands I've promoted as a TikTok Shop affiliate", t_trabalhei: 'Brands that have hired me for UGC',
     k_dest: 'VIDEO PORTFOLIO', t_dest: 'See it in action', p_dest: 'Click a video to watch it with sound.', b_dest: 'I want one like this →',
     k_nichos: 'CONTENT BY NICHE', t_nichos1: 'Find videos for', t_nichos2: 'your niche', aviso: 'minimum 3 videos: with fewer, remove the niche',
-    chamado: "shall we work together?", t_cont1: "Let's make a video that", t_cont2: 'sells?', p_cont: "Tell me about your product and I'll send you a script idea and a quote.", explosao: 'deal!',
+    chamado: "shall we work together?", t_cont1: "Let's make a video that", t_cont2: 'sells?', p_cont: "UGC video packages from R$ 250. Tell me about your product and I'll send you a script idea and a full quote for your campaign.", explosao: 'deal!',
     f_nome: 'Your name', f_empresa: 'Company', f_produto: 'Product', f_prazo: 'Deadline', ph_produto: 'E.g.: face serum', ph_prazo: 'E.g.: by the 20th',
     f_enviar: 'Get a quote →', f_enviando: 'Sending…', f_ok: "Got it! I'll get back to you soon.", f_erro1: "Oops, it didn't go through.", f_erro2: 'Message me directly here:',
     inicio: 'Back to top ↑', a_inicio: 'Back to top',
@@ -858,12 +863,13 @@ function iniciar() {
     if (nome) nome.focus({ preventScroll: true });
   });
 
-  // WhatsApp e voltar ao início saem da frente das fotos e dos vídeos
+  // computador: WhatsApp e voltar ao início saem da frente de fotos, vídeos e textos
   const flutuantes = [$('#waFixo'), topo];
   let recuoPedido = false;
   const recuar = () => {
     recuoPedido = false;
-    const areas = Array.from(document.querySelectorAll('.capa-foto,.sobre-foto,#dvideos,#ngrid')).map((x) => x.getBoundingClientRect());
+    const barra = window.matchMedia('(max-width:860px)').matches; // no celular é uma barra fixa
+    const areas = barra ? [] : Array.from(document.querySelectorAll('.capa-foto,.sobre-foto,.sobre-txt,.dif,#dvideos,#ngrid,#casaGrid,.atendidas,.duvidas,.rodape .wrap')).map((x) => x.getBoundingClientRect());
     flutuantes.forEach((b) => {
       const r = b.getBoundingClientRect();
       b.classList.toggle('recuado', areas.some((a) => r.left < a.right && r.right > a.left && r.top < a.bottom && r.bottom > a.top));
@@ -926,16 +932,16 @@ function iniciar() {
 
   // nicho pedido no link (?c=nome-do-nicho)
   const pedido = new URLSearchParams(location.search).get('c');
-  const achado = pedido ? D.nichos.findIndex((n) => slug(emPt(n.nome)) === slug(pedido)) : -1;
+  const alvo = /^(beleza|cabelo)$/.test(slug(pedido || '')) ? 'beleza-e-cabelo' : slug(pedido || ''); // links antigos continuam valendo
+  const achado = pedido ? D.nichos.findIndex((n) => slug(emPt(n.nome)) === alvo) : -1;
   if (achado >= 0) nichoAtual = achado;
+  const pedeCasa = !!pedido && slug(pedido) === 'casa-e-decoracao'; // link antigo
 
   montar();
 
-  if (achado >= 0) {
+  if (achado >= 0 || pedeCasa) {
     setTimeout(() => {
-      $('#nichos').scrollIntoView({ behavior: reduzMov ? 'auto' : 'smooth' });
-      const aba = document.querySelectorAll('#abas .aba')[achado];
-      if (aba) aba.scrollIntoView({ block: 'nearest', inline: 'center' });
+      $(pedeCasa ? '#casa' : '#nichos').scrollIntoView({ behavior: reduzMov ? 'auto' : 'smooth' });
     }, 350);
   }
 }
@@ -966,16 +972,9 @@ function montar() {
   $('#difs').innerHTML = D.diferenciais.map((d) => '<div class="dif">' + (ICONES[d.icone] || ICONES.alvo) + '<h4>' + esc(t(d.titulo)) + '</h4><p>' + esc(t(d.texto)) + '</p></div>').join('');
   $('#tambemFaco').textContent = t(D.tambemFaco);
   $('#tambemFaco').hidden = !t(D.tambemFaco);
-  $('#numeros').innerHTML = provasHtml;
-
-  // faixa de marcas rolando
-  const itens = D.marcas.map((m) => '<span class="mq-item">' + (m.logo
-    ? '<img src="' + esc(m.logo) + '" alt="' + esc(m.nome) + '" data-nome="' + esc(m.nome) + '">'
-    : esc(m.nome)) + '</span><span class="mq-sep" aria-hidden="true">✸</span>').join('');
-  $('#trilho').innerHTML = '<div class="mq-grupo">' + itens + itens + '</div><div class="mq-grupo" aria-hidden="true">' + itens + itens + '</div>';
-  $('#trilho').querySelectorAll('img[data-nome]').forEach((img) => img.addEventListener('error', () => { img.replaceWith(document.createTextNode(img.dataset.nome)); }, { once: true }));
 
   // destaques
+  $('#destaques').hidden = !D.destaques.length;
   const cores = ['verm', 'preto', 'amarelo'];
   $('#dvideos').innerHTML = D.destaques.slice(0, 3).map((v, i) => cardVideo(v, {
     cor: cores[i], grande: i === 0, auto: i === 0, comNicho: true,
@@ -1002,8 +1001,17 @@ function montar() {
   $('#nichos').hidden = !D.nichos.some(temVideo);
   mostrarNicho(nichoAtual, false);
 
-  // marcas com quem já trabalhei
-  $('#trabalheiLista').innerHTML = D.marcasTrabalhei.map((m) => '<li>' + esc(m) + '</li>').join('');
+  // também já gravei
+  const casa = (D.tambemGravei && D.tambemGravei.videos) || [];
+  $('#casa').hidden = !casa.length;
+  if (casa.length) {
+    $('#casaTit').textContent = t(D.tambemGravei.titulo);
+    $('#casaGrid').innerHTML = casa.map((v) => cardVideo(v, { nomeReserva: 'casa' })).join('');
+    ligarVideos($('#casaGrid'));
+  }
+
+  // marcas que já contrataram
+  $('#trabalheiLista').innerHTML = D.marcasTrabalhei.map((m) => '<li>' + esc(m.nome) + (t(m.sub) ? '<small>' + esc(t(m.sub)) + '</small>' : '') + '</li>').join('');
 
   // o que as marcas falam
   $('#elogios').innerHTML = D.elogios.slice(0, 3).map((e) => {
@@ -1052,7 +1060,7 @@ function montar() {
   const wa = $('#waFixo');
   wa.hidden = ct.tipo === 'nada';
   wa.href = ct.url;
-  wa.innerHTML = ct.tipo === 'email' ? ICONES.email : ICONES.whatsapp;
+  wa.innerHTML = (ct.tipo === 'email' ? ICONES.email : ICONES.whatsapp) + '<span>' + esc(ct.tipo === 'email' ? tr('a_email') : tr('btn_wa').replace(' →', '')) + '</span>';
   wa.setAttribute('aria-label', ct.tipo === 'email' ? tr('a_email') : tr('a_wa'));
   if (ct.tipo === 'email') { wa.classList.add('email'); wa.removeAttribute('target'); }
 
@@ -1101,10 +1109,10 @@ const DADOS = {
   // Frase curta do que você faz pela marca (também vai na capa).
   frase: { pt: "Eu gravo com foco em conversão.", en: "I film with a focus on conversion." },
 
-  // Os 3 números da capa (aparecem também na faixa preta).
+  // Os 3 números da capa (só no topo).
   provas: [
     { numero: "100+", texto: { pt: "vídeos de venda no TikTok Shop", en: "TikTok Shop sales videos" } },
-    { numero: "30+", texto: { pt: "marcas divulgadas como afiliada", en: "brands promoted as an affiliate" } },
+    { numero: "20+", texto: { pt: "marcas divulgadas como afiliada", en: "brands promoted as an affiliate" } },
     { numero: { pt: "3 dias", en: "3 days" }, texto: { pt: "prazo de entrega", en: "turnaround" } }
   ],
 
@@ -1144,44 +1152,37 @@ const DADOS = {
   // Frase logo abaixo da faixa preta. "" esconde.
   tambemFaco: { pt: "Também faço Tech Canvas para marcas de tecnologia", en: "I also do Tech Canvas for technology brands" },
 
+  // Vazio ([]) = a parte de destaques some (hoje cada vídeo aparece só na aba dele).
   // Seus 3 MELHORES vídeos (não os mais recentes). O primeiro é o mais forte e aparece maior.
   // titulo: nome curto | nicho | formato: ADS, review, unboxing, tutorial ou nativo
   // video: arquivo .mp4 | capa: imagem opcional antes de tocar | res: resultado real (ex.: "116 vendas"), ou ""
-  destaques: [
-    { titulo: { pt: "Campanha Grupo Boticário · Eudora", en: "Grupo Boticário campaign · Eudora" },
-      nicho: { pt: "Beleza", en: "Beauty" }, formato: "ADS", video: "midia/destaques/1.mp4", capa: "midia/capas/destaque-1.jpg", res: "" },
-    { titulo: { pt: "ASMR Dove no banho", en: "Dove shower ASMR" },
-      nicho: { pt: "Beleza", en: "Beauty" }, formato: { pt: "nativo", en: "native" }, video: "midia/destaques/2.mp4", capa: "midia/capas/destaque-2.jpg", res: "" },
-    { titulo: { pt: "Review fone bluetooth", en: "Bluetooth earbuds review" },
-      nicho: "Tech", formato: "review", video: "midia/destaques/3.mp4", capa: "midia/capas/destaque-3.jpg", res: "" }
-  ],
+  destaques: [],
 
   // Uma aba por nicho. Cada nicho precisa de pelo menos 3 vídeos.
   // Nicho com a lista de vídeos vazia ([]) fica escondido até você colocar vídeos nele.
   // A pasta de cada um é midia/nichos/NOME-DO-NICHO (minúsculas, sem acento, com hífen).
-  // Um vídeo dos destaques pode aparecer também no nicho (é só repetir o caminho).
-  // O link ?c=nome-do-nicho abre direto na aba (ex.: ?c=casa-e-decoracao).
+  // O link ?c=nome-do-nicho abre direto na aba (ex.: ?c=tech).
   nichos: [
-    { nome: { pt: "Beleza", en: "Beauty" }, videos: [
+    { nome: { pt: "Beleza e Cabelo", en: "Beauty & Hair" }, videos: [
       { titulo: "Pantene Diamond Glow", formato: "review", video: "midia/nichos/beleza/2.mp4", capa: "midia/capas/beleza-2.jpg" },
       { titulo: { pt: "Campanha Grupo Boticário · Eudora", en: "Grupo Boticário campaign · Eudora" }, formato: "ADS", video: "midia/destaques/1.mp4", capa: "midia/capas/destaque-1.jpg" },
       { titulo: { pt: "Óleo capilar Spoiler contra frizz", en: "Spoiler anti-frizz hair oil" }, formato: "review", video: "midia/nichos/beleza/1.mp4", capa: "midia/capas/beleza-1.jpg" },
       { titulo: { pt: "ASMR Dove no banho", en: "Dove shower ASMR" }, formato: { pt: "nativo", en: "native" }, video: "midia/destaques/2.mp4", capa: "midia/capas/destaque-2.jpg" } ] },
-    { nome: "Skincare", videos: [] },
-    { nome: { pt: "Maquiagem", en: "Makeup" }, videos: [] },
-    { nome: { pt: "Cabelo", en: "Hair" }, videos: [] },
-    { nome: { pt: "Moda", en: "Fashion" }, videos: [] },
-    { nome: { pt: "Casa e decoração", en: "Home & decor" }, videos: [
-      { titulo: { pt: "Churrasco na air fryer", en: "BBQ in the air fryer" }, formato: "tutorial", video: "midia/nichos/casa-e-decoracao/1.mp4", capa: "midia/capas/casa-1.jpg" },
-      { titulo: { pt: "Parafusadeira em casa", en: "Cordless drill at home" }, formato: { pt: "nativo", en: "native" }, video: "midia/nichos/casa-e-decoracao/2.mp4", capa: "midia/capas/casa-2.jpg" },
-      { titulo: { pt: "Luminária aurora boreal", en: "Aurora light projector" }, formato: "POV", video: "midia/nichos/casa-e-decoracao/3.mp4", capa: "midia/capas/casa-3.jpg" } ] },
-    { nome: { pt: "Suplementos", en: "Supplements" }, videos: [] },
     { nome: "Tech", videos: [
       { titulo: { pt: "Review fone bluetooth", en: "Bluetooth earbuds review" }, formato: "review", video: "midia/destaques/3.mp4", capa: "midia/capas/destaque-3.jpg" },
       { titulo: { pt: "Mini tripé na prática", en: "Mini tripod in action" }, formato: "review", video: "midia/nichos/tech/2.mp4", capa: "midia/capas/tech-2.jpg" },
       { titulo: { pt: "Review softbox", en: "Softbox review" }, formato: "review", video: "midia/nichos/tech/3.mp4", capa: "midia/capas/tech-3.jpg" },
       { titulo: { pt: "Suporte peitoral pro celular", en: "Chest phone mount" }, formato: "review", video: "midia/nichos/tech/4.mp4", capa: "midia/capas/tech-4.jpg" } ] }
   ],
+
+  // Seção menor depois das abas. videos vazio ([]) = some.
+  tambemGravei: {
+    titulo: { pt: "Também já gravei: casa e decoração", en: "I've also filmed: home & decor" },
+    videos: [
+      { titulo: { pt: "Churrasco na air fryer", en: "BBQ in the air fryer" }, formato: "tutorial", video: "midia/nichos/casa-e-decoracao/1.mp4", capa: "midia/capas/casa-1.jpg" },
+      { titulo: { pt: "Parafusadeira em casa", en: "Cordless drill at home" }, formato: { pt: "nativo", en: "native" }, video: "midia/nichos/casa-e-decoracao/2.mp4", capa: "midia/capas/casa-2.jpg" },
+      { titulo: { pt: "Luminária aurora boreal", en: "Aurora light projector" }, formato: "POV", video: "midia/nichos/casa-e-decoracao/3.mp4", capa: "midia/capas/casa-3.jpg" } ]
+  },
 
   // Depoimentos REAIS das marcas (nunca invente). texto: a frase, ou o caminho do print (ex.: "midia/print-dove.jpg").
   // Deixe a frase no idioma original da marca; o detalhe pode ter pt e en.
@@ -1192,10 +1193,14 @@ const DADOS = {
     { texto: "", marca: "", detalhe: "" }
   ],
 
-  // Parte "Marcas com quem já trabalhei".
-  marcasTrabalhei: ["Dove", "Boticário", "Pantene"],
+  // Parte "Marcas que já me contrataram como UGC". sub: linha menor embaixo do nome (opcional).
+  marcasTrabalhei: [
+    { nome: "Dove" },
+    { nome: "Grupo Boticário", sub: { pt: "O Boticário, Eudora, Quem Disse, Berenice? e O.U.i", en: "O Boticário, Eudora, Quem Disse, Berenice? and O.U.i" } },
+    { nome: "Pantene" }
+  ],
 
-  // Marcas divulgadas (faixa rolando e lista). logo é opcional: caminho da imagem em midia/logos (ex.: "midia/logos/dove.png").
+  // Marcas divulgadas como afiliada. logo é opcional: caminho da imagem em midia/logos (ex.: "midia/logos/dove.png").
   marcas: [
     { nome: "L'Oréal", logo: "" },
     { nome: "MAC", logo: "" },
